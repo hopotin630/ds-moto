@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { company } from "@/data/company";
 
 export function SiteFooter() {
@@ -7,13 +7,7 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-border/70 bg-asphalt text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <Image
-            src="/brand/ds-moto-logo.png"
-            alt={`${company.name} logo`}
-            width={140}
-            height={75}
-            className="h-12 w-auto"
-          />
+          <BrandLogo height={48} />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
             {company.tagline}
           </p>

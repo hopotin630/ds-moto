@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { company } from "@/data/company";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,16 +15,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-asphalt/95 text-white backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
-        <Link href="/" className="group flex min-w-0 items-center gap-3">
-          <Image
-            src="/brand/ds-moto-logo.png"
-            alt={`${company.name} logo`}
-            width={120}
-            height={65}
-            priority
-            className="h-10 w-auto sm:h-12"
-          />
-          <span className="hidden min-w-0 flex-col leading-tight sm:flex">
+        <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-3">
+          <BrandLogo height={44} priority />
+          <span className="hidden min-w-0 flex-col leading-tight md:flex">
             <span className="truncate font-display text-lg tracking-wide">
               {company.name}
             </span>
@@ -34,7 +27,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="主要選單">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="主要選單">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -60,7 +53,7 @@ export function SiteHeader() {
       </div>
 
       <nav
-        className="flex gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 md:hidden"
+        className="flex gap-1 overflow-x-auto border-t border-white/10 px-4 py-2 lg:hidden"
         aria-label="行動選單"
       >
         {links.map((link) => (
