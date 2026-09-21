@@ -98,8 +98,9 @@ export function StockImportPanel() {
         return;
       }
       setMessage(
-        `匯入完成：新增 ${data.created ?? 0} 台，更新 ${data.updated ?? 0} 台。`,
+        `匯入完成：新增 ${data.created ?? 0} 款，更新 ${data.updated ?? 0} 款。正在前往車款列表…`,
       );
+      router.push("/admin/cars");
       router.refresh();
     } catch {
       setError("匯入失敗，請稍後再試。");

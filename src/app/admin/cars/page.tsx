@@ -20,20 +20,40 @@ export default async function AdminCarsPage() {
         <div>
           <h1 className="font-display text-3xl">車款管理</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            共 {cars.length} 台
+            共 {cars.length} 款
+            {cars.filter((car) => car.condition === "new").length
+              ? `（新車 ${cars.filter((car) => car.condition === "new").length}）`
+              : ""}
           </p>
         </div>
-        <Link
-          href="/admin/cars/new"
-          className={cn(
-            buttonVariants(),
-            "bg-signal text-signal-foreground hover:bg-signal/90",
-          )}
-        >
-          新增車款
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/admin/import"
+            className={cn(buttonVariants({ variant: "outline" }))}
+          >
+            匯入庫存表
+          </Link>
+          <Link
+            href="/admin/cars/new"
+            className={cn(
+              buttonVariants(),
+              "bg-signal text-signal-foreground hover:bg-signal/90",
+            )}
+          >
+            新增車款
+          </Link>
+        </div>
       </div>
 
+      {cars.length === 0 ? (
+        <p className="rounded-md border border-dashed p-8 text-center text-sm text-muted-foreground">
+          尚未有車款。請先{" "}
+          <a href="/admin/import" className="text-signal underline">
+            匯入 Stock list.xlsx
+          </a>{" "}
+          或手動新增。
+        </p>
+      ) : (
       <div className="space-y-3">
         {cars.map((car) => (
           <Link
@@ -66,6 +86,7 @@ export default async function AdminCarsPage() {
           </Link>
         ))}
       </div>
+      )}
     </div>
   );
 }

@@ -1,25 +1,1163 @@
 [
   {
-    "id": "nx-cfmoto-675sr-r",
+    "id": "zxmoto-mx250-2026-mub4sjoz",
     "condition": "new",
-    "brand": "CFMOTO",
-    "model": "675SR-R",
+    "brand": "ZXMOTO",
+    "model": "MX250",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLUE",
+    "seats": 2,
+    "displacement": "249cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "ZXMOTO MX250（2026 · 249cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "ZXMOTO MX250"
+  },
+  {
+    "id": "zxmoto-820rr-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "ZXMOTO",
+    "model": "820RR",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "RED / WHITE / BLACK",
+    "seats": 2,
+    "displacement": "818cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "ZXMOTO 820RR（2026 · 818cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "ZXMOTO 820RR"
+  },
+  {
+    "id": "zxmoto-820r-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "ZXMOTO",
+    "model": "820R",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE",
+    "seats": 2,
+    "displacement": "818cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "ZXMOTO 820R（2026 · 818cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "ZXMOTO 820R"
+  },
+  {
+    "id": "zxmoto-600v-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "ZXMOTO",
+    "model": "600V",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK",
+    "seats": 2,
+    "displacement": "578cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "ZXMOTO 600V（2026 · 578cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "ZXMOTO 600V"
+  },
+  {
+    "id": "zxmoto-500rr-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "ZXMOTO",
+    "model": "500RR",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "RED / WHITE / BLACK",
+    "seats": 2,
+    "displacement": "470cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "ZXMOTO 500RR（2026 · 470cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "ZXMOTO 500RR"
+  },
+  {
+    "id": "zxmoto-500f-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "ZXMOTO",
+    "model": "500F",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE / BLACK",
+    "seats": 2,
+    "displacement": "470cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "ZXMOTO 500F（2026 · 470cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "ZXMOTO 500F"
+  },
+  {
+    "id": "yamaha-yz250f-2021-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "YZ250F",
+    "year": 2021,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLUE",
+    "seats": 2,
+    "displacement": "250cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha YZ250F（2021 · 250cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha YZ250F"
+  },
+  {
+    "id": "yamaha-xsr155-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "XSR155",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLUE / RED / GREEN / BLACK",
+    "seats": 2,
+    "displacement": "155cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha XSR155（2026 · 155cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha XSR155"
+  },
+  {
+    "id": "yamaha-xmax300-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "XMAX300",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK / GREY",
+    "seats": 2,
+    "displacement": "292cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha XMAX300（2026 · 292cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha XMAX300"
+  },
+  {
+    "id": "yamaha-pg-1-2024-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "PG-1",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "YELLOW",
+    "seats": 2,
+    "displacement": "114cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha PG-1（2024 · 114cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha PG-1"
+  },
+  {
+    "id": "yamaha-nmax-turbo-tech-max-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "NMAX TURBO TECH MAX",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "SILVER / GREY",
+    "seats": 2,
+    "displacement": "155cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha NMAX TURBO TECH MAX（2026 · 155cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha NMAX TURBO TECH MAX"
+  },
+  {
+    "id": "yamaha-nmax-neo-s-max-special-livery-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "NMAX NEO S MAX SPECIAL LIVERY",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK",
+    "seats": 2,
+    "displacement": "155cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha NMAX NEO S MAX SPECIAL LIVERY（2026 · 155cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha NMAX NEO S MAX SPECIAL LIVERY"
+  },
+  {
+    "id": "yamaha-nmax-neo-s-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "NMAX NEO S",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK / BLUE / WHITE",
+    "seats": 2,
+    "displacement": "155cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha NMAX NEO S（2026 · 155cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha NMAX NEO S"
+  },
+  {
+    "id": "yamaha-d-elight-125-2020-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "D'ELIGHT 125",
+    "year": 2020,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREEN",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha D'ELIGHT 125（2020 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha D'ELIGHT 125"
+  },
+  {
+    "id": "yamaha-aerox-alpha-turbo-2026-mub4sjoz",
+    "condition": "new",
+    "brand": "Yamaha",
+    "model": "AEROX ALPHA TURBO",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREY",
+    "seats": 2,
+    "displacement": "155cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Yamaha AEROX ALPHA TURBO（2026 · 155cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Yamaha AEROX ALPHA TURBO"
+  },
+  {
+    "id": "sym-priti-125-vh2-2025-mub4sjoz",
+    "condition": "new",
+    "brand": "SYM",
+    "model": "PRITI 125–VH2",
     "year": 2025,
     "price": 0,
     "mileage": 0,
     "fuel": "汽油",
-    "transmission": "六速手動",
-    "color": "廠徽配色",
+    "transmission": "",
+    "color": "GREEN / SILVER",
     "seats": 2,
-    "displacement": "675cc 三缸",
+    "displacement": "125cc",
     "highlights": [
-      "中量級跑車",
-      "三缸引擎",
-      "歡迎到店查詢"
+      "庫存表匯入"
     ],
-    "description": "CFMOTO 675SR-R 示範車款。價格與現貨請致電或到店確認。",
+    "description": "SYM PRITI 125–VH2（2025 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
     "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
-    "imageAlt": "跑車型電單車展示"
+    "imageAlt": "SYM PRITI 125–VH2"
+  },
+  {
+    "id": "piaggio-vespa-s-tech-150-2025-mub4sjoy",
+    "condition": "new",
+    "brand": "Piaggio",
+    "model": "VESPA S TECH 150",
+    "year": 2025,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK / WHITE",
+    "seats": 2,
+    "displacement": "150cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Piaggio VESPA S TECH 150（2025 · 150cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Piaggio VESPA S TECH 150"
+  },
+  {
+    "id": "kawasaki-w175-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "Kawasaki",
+    "model": "W175",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLUE",
+    "seats": 2,
+    "displacement": "177cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Kawasaki W175（2024 · 177cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Kawasaki W175"
+  },
+  {
+    "id": "honda-pcx160-2021-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "PCX160",
+    "year": 2021,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "RED",
+    "seats": 2,
+    "displacement": "156cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda PCX160（2021 · 156cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda PCX160"
+  },
+  {
+    "id": "honda-msx125-grom-2023-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "MSX125 GROM",
+    "year": 2023,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREY / BLACK",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda MSX125 GROM（2023 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda MSX125 GROM"
+  },
+  {
+    "id": "honda-msx-125-grom-2021-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "MSX 125 GROM",
+    "year": 2021,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda MSX 125 GROM（2021 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda MSX 125 GROM"
+  },
+  {
+    "id": "honda-monkey125-bulma-19-2023-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "MONKEY125 BULMA 19",
+    "year": 2023,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREEN",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda MONKEY125 BULMA 19（2023 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda MONKEY125 BULMA 19"
+  },
+  {
+    "id": "honda-monkey125-bosozoku-2021-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "MONKEY125 BOSOZOKU",
+    "year": 2021,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "RED / SILVER",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda MONKEY125 BOSOZOKU（2021 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda MONKEY125 BOSOZOKU"
+  },
+  {
+    "id": "honda-monkey125-2023-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "MONKEY125",
+    "year": 2023,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "RED",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda MONKEY125（2023 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda MONKEY125"
+  },
+  {
+    "id": "honda-giorno-limited-edition-disney-fantasia-2025-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "GIORNO+ LIMITED EDITION DISNEY FANTASIA",
+    "year": 2025,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLUE",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda GIORNO+ LIMITED EDITION DISNEY FANTASIA（2025 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda GIORNO+ LIMITED EDITION DISNEY FANTASIA"
+  },
+  {
+    "id": "honda-dax125-2023-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "DAX125",
+    "year": 2023,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREY",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda DAX125（2023 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda DAX125"
+  },
+  {
+    "id": "honda-crf250-rl-2021-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "CRF250 RL",
+    "year": 2021,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "RED / WHITE",
+    "seats": 2,
+    "displacement": "249cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda CRF250 RL（2021 · 249cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda CRF250 RL"
+  },
+  {
+    "id": "honda-cb350rs-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "CB350RS",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREY / BLACK",
+    "seats": 2,
+    "displacement": "348cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda CB350RS（2026 · 348cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda CB350RS"
+  },
+  {
+    "id": "honda-cb350-dlx-pro-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "CB350 DLX PRO",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK",
+    "seats": 2,
+    "displacement": "348cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda CB350 DLX PRO（2026 · 348cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda CB350 DLX PRO"
+  },
+  {
+    "id": "honda-c125-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "C125",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda C125（2024 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda C125"
+  },
+  {
+    "id": "honda-adv160-roadsync-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "ADV160 ROADSYNC",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BROWN",
+    "seats": 2,
+    "displacement": "157cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda ADV160 ROADSYNC（2026 · 157cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda ADV160 ROADSYNC"
+  },
+  {
+    "id": "honda-adv160-abs-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "Honda",
+    "model": "ADV160 ABS",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK / GREEN",
+    "seats": 2,
+    "displacement": "157cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "Honda ADV160 ABS（2026 · 157cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "Honda ADV160 ABS"
+  },
+  {
+    "id": "cfmoto-xo-2-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "XO-2",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREY / YELLOW / BLACK",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO XO-2（2024 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO XO-2"
+  },
+  {
+    "id": "cfmoto-xo-1-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "XO-1",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "RED / WHITE",
+    "seats": 2,
+    "displacement": "125cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO XO-1（2024 · 125cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO XO-1"
+  },
+  {
+    "id": "cfmoto-xo-papio-racer-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "XO PAPIO RACER",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLUE",
+    "seats": 2,
+    "displacement": "126cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO XO PAPIO RACER（2026 · 126cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO XO PAPIO RACER"
+  },
+  {
+    "id": "cfmoto-papio-nova-2022-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "PAPIO NOVA",
+    "year": 2022,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE",
+    "seats": 2,
+    "displacement": "",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO PAPIO NOVA（2022）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO PAPIO NOVA"
+  },
+  {
+    "id": "cfmoto-city-sport-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "CITY SPORT",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK",
+    "seats": 2,
+    "displacement": "",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO CITY SPORT（2024）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO CITY SPORT"
+  },
+  {
+    "id": "cfmoto-city-play-2023-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "CITY PLAY",
+    "year": 2023,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "SILVER",
+    "seats": 2,
+    "displacement": "",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO CITY PLAY（2023）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO CITY PLAY"
+  },
+  {
+    "id": "cfmoto-cf400j-5-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "CF400J-5",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE",
+    "seats": 2,
+    "displacement": "449cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO CF400J-5（2026 · 449cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO CF400J-5"
+  },
+  {
+    "id": "cfmoto-ae8-se-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "AE8 SE",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE",
+    "seats": 2,
+    "displacement": "",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO AE8 SE（2024）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO AE8 SE"
+  },
+  {
+    "id": "cfmoto-ae8-max-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "AE8 MAX",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "SILVER / GREY / PURPLE",
+    "seats": 2,
+    "displacement": "",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO AE8 MAX（2026）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO AE8 MAX"
+  },
+  {
+    "id": "cfmoto-ae6-se-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "AE6 SE",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK",
+    "seats": 2,
+    "displacement": "",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO AE6 SE（2024）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO AE6 SE"
+  },
+  {
+    "id": "cfmoto-800nk-2025-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "800NK",
+    "year": 2025,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREY / BLACK",
+    "seats": 2,
+    "displacement": "799cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 800NK（2025 · 799cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 800NK"
+  },
+  {
+    "id": "cfmoto-800mt-explore-2025-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "800MT EXPLORE",
+    "year": 2025,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK",
+    "seats": 2,
+    "displacement": "799cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 800MT EXPLORE（2025 · 799cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 800MT EXPLORE"
+  },
+  {
+    "id": "cfmoto-750sr-s-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "750SR-S",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE / BLACK",
+    "seats": 2,
+    "displacement": "749cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 750SR-S（2026 · 749cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 750SR-S"
+  },
+  {
+    "id": "cfmoto-675nk-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "675NK",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE",
+    "seats": 2,
+    "displacement": "674cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 675NK（2026 · 674cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 675NK"
+  },
+  {
+    "id": "cfmoto-500sr-voom-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "500SR VOOM",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLUE",
+    "seats": 2,
+    "displacement": "499cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 500SR VOOM（2024 · 499cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 500SR VOOM"
+  },
+  {
+    "id": "cfmoto-500sr-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "500SR",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE / GREY",
+    "seats": 2,
+    "displacement": "500cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 500SR（2026 · 500cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 500SR"
+  },
+  {
+    "id": "cfmoto-450sr-s-2025-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "450SR S",
+    "year": 2025,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREY",
+    "seats": 2,
+    "displacement": "449cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 450SR S（2025 · 449cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 450SR S"
+  },
+  {
+    "id": "cfmoto-450mt-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "450MT",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLUE / BLACK",
+    "seats": 2,
+    "displacement": "449cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 450MT（2026 · 449cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 450MT"
+  },
+  {
+    "id": "cfmoto-450cl-c-amt-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "450CL-C AMT",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK / WHITE / GREEN",
+    "seats": 2,
+    "displacement": "449cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 450CL-C AMT（2026 · 449cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 450CL-C AMT"
+  },
+  {
+    "id": "cfmoto-450cl-c-2024-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "450CL-C",
+    "year": 2024,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE",
+    "seats": 2,
+    "displacement": "449cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 450CL-C（2024 · 449cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 450CL-C"
+  },
+  {
+    "id": "cfmoto-250sr-2025-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "250SR",
+    "year": 2025,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK / WHITE",
+    "seats": 2,
+    "displacement": "249cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 250SR（2025 · 249cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 250SR"
+  },
+  {
+    "id": "cfmoto-250cl-c-2025-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "250CL-C",
+    "year": 2025,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK",
+    "seats": 2,
+    "displacement": "249cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 250CL-C（2025 · 249cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 250CL-C"
+  },
+  {
+    "id": "cfmoto-150sc-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "150SC",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "SILVER / BLUE / GREY / BLACK",
+    "seats": 2,
+    "displacement": "150cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 150SC（2026 · 150cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 150SC"
+  },
+  {
+    "id": "cfmoto-150aura-pro-2025-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "150AURA PRO",
+    "year": 2025,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "WHITE",
+    "seats": 2,
+    "displacement": "149cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 150AURA PRO（2025 · 149cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 150AURA PRO"
+  },
+  {
+    "id": "cfmoto-1000mt-x-2026-mub4sjoy",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "1000MT-X",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "GREY",
+    "seats": 2,
+    "displacement": "946cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 1000MT-X（2026 · 946cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 1000MT-X"
+  },
+  {
+    "id": "nx-cfmoto-675sr-r",
+    "condition": "new",
+    "brand": "CFMOTO",
+    "model": "675SR-R",
+    "year": 2026,
+    "price": 0,
+    "mileage": 0,
+    "fuel": "汽油",
+    "transmission": "",
+    "color": "BLACK / WHITE",
+    "seats": 2,
+    "displacement": "674cc",
+    "highlights": [
+      "庫存表匯入"
+    ],
+    "description": "CFMOTO 675SR-R（2026 · 674cc）。資料來自庫存表匯入，詳情請向店舖查詢。",
+    "image": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
+    "imageAlt": "CFMOTO 675SR-R"
   },
   {
     "id": "nx-cfmoto-450ss",

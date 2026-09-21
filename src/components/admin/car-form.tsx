@@ -151,7 +151,9 @@ export function CarForm({ initial, mode }: CarFormProps) {
             }
           >
             <SelectTrigger className="w-full">
-              <SelectValue />
+              <SelectValue>
+                {form.condition === "used" ? "二手車" : "新車"}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="new">新車</SelectItem>

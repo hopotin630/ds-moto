@@ -71,7 +71,7 @@ export default async function HomePage() {
             依需求瀏覽目錄
           </h2>
           <p className="mt-3 text-muted-foreground">
-            目前示範展示 {newCount} 台新車、{usedCount}{" "}
+            目前展示 {newCount} 台新車、{usedCount}{" "}
             台二手車。價格與配備僅供參考，實際以現場確認為準。
           </p>
         </div>
