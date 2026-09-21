@@ -46,6 +46,12 @@ export function CompanyForm({ initial }: { initial: Company }) {
       tagline: form.tagline,
       phone: form.phone,
       phoneHref: form.phoneHref,
+      whatsapp: form.whatsapp,
+      whatsappHref:
+        form.whatsappHref ||
+        (form.whatsapp
+          ? `https://wa.me/852${String(form.whatsapp).replace(/\D/g, "")}`
+          : ""),
       email: form.email,
       emailHref: form.emailHref,
       address: form.address,
@@ -99,6 +105,15 @@ export function CompanyForm({ initial }: { initial: Company }) {
             value={form.phone}
             onChange={(e) => update("phone", e.target.value)}
             required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="whatsapp">WhatsApp</Label>
+          <Input
+            id="whatsapp"
+            value={form.whatsapp}
+            onChange={(e) => update("whatsapp", e.target.value)}
+            placeholder="5687 2636"
           />
         </div>
         <div className="space-y-2 sm:col-span-2">

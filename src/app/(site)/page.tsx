@@ -152,6 +152,16 @@ export default async function HomePage() {
             >
               {company.phone}
             </a>
+            {company.whatsappHref ? (
+              <a
+                href={company.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-block text-sm text-[#25D366] hover:underline"
+              >
+                WhatsApp {company.whatsapp}
+              </a>
+            ) : null}
             <p className="mt-4 text-sm text-white/65">{company.address}</p>
             <div className="mt-5">
               <StoreMap

@@ -36,9 +36,21 @@ export async function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm text-white/65">
             <li>
               <a className="hover:text-white" href={company.phoneHref}>
-                {company.phone}
+                電話 {company.phone}
               </a>
             </li>
+            {company.whatsappHref ? (
+              <li>
+                <a
+                  className="hover:text-white"
+                  href={company.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WhatsApp {company.whatsapp}
+                </a>
+              </li>
+            ) : null}
             <li>
               <a
                 className="hover:text-white"

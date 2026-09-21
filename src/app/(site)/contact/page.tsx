@@ -38,6 +38,19 @@ export default async function ContactPage() {
               {company.phone}
             </a>
           </div>
+          {company.whatsapp ? (
+            <div>
+              <p className="text-sm text-muted-foreground">WhatsApp</p>
+              <a
+                href={company.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1 block font-display text-2xl text-[#128C7E] hover:underline"
+              >
+                {company.whatsapp}
+              </a>
+            </div>
+          ) : null}
           <div>
             <p className="text-sm text-muted-foreground">地址</p>
             <a
@@ -59,6 +72,19 @@ export default async function ContactPage() {
             >
               立即撥打
             </a>
+            {company.whatsappHref ? (
+              <a
+                href={company.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className={cn(
+                  buttonVariants(),
+                  "bg-[#25D366] text-white hover:bg-[#1ebe57]",
+                )}
+              >
+                WhatsApp 查詢
+              </a>
+            ) : null}
             <a
               href={company.mapUrl}
               target="_blank"

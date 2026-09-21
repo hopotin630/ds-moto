@@ -30,6 +30,8 @@ export type Company = {
   tagline: string;
   phone: string;
   phoneHref: string;
+  whatsapp: string;
+  whatsappHref: string;
   email: string;
   emailHref: string;
   address: string;

@@ -142,6 +142,19 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
             >
               撥打 {company.phone}
             </a>
+            {company.whatsappHref ? (
+              <a
+                href={company.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className={cn(
+                  buttonVariants(),
+                  "w-full bg-[#25D366] text-white hover:bg-[#1ebe57]",
+                )}
+              >
+                WhatsApp {company.whatsapp}
+              </a>
+            ) : null}
             <a
               href={company.mapUrl}
               target="_blank"

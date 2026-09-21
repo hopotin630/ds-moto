@@ -27,6 +27,12 @@ export async function PUT(request: Request) {
     tagline: body.tagline?.trim() || "",
     phone,
     phoneHref: body.phoneHref?.trim() || `tel:+852${phone.replace(/\D/g, "")}`,
+    whatsapp: (body.whatsapp || "").trim(),
+    whatsappHref:
+      body.whatsappHref?.trim() ||
+      (body.whatsapp
+        ? `https://wa.me/852${String(body.whatsapp).replace(/\D/g, "")}`
+        : ""),
     email,
     emailHref: email ? `mailto:${email}` : "",
     address: body.address.trim(),
