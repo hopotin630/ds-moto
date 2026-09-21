@@ -9,6 +9,7 @@ export type StockImportRow = {
   color: string;
   displacement: string;
   stockCondition?: string;
+  sheetName?: string;
   skipped?: string;
 };
 
@@ -81,6 +82,7 @@ const FIELD_ALIASES: Record<string, string[]> = {
     "車況",
     "新舊",
   ],
+  saleStatus: ["status", "銷售狀態", "狀態", "stock status"],
 };
 
 type ImportField = keyof typeof FIELD_ALIASES;
@@ -137,10 +139,22 @@ function findFieldForHeader(rawHeader: string): ImportField | null {
       }
       if (
         field === "condition" &&
-        /year|年份|make|model|colour|color|cc|排氣/.test(normalized) &&
+        /year|年份|make|model|colour|color|cc|排氣|status|狀態/.test(normalized) &&
         !/used|new|condition|車況|新舊/.test(normalized)
       ) {
         continue;
+      }
+      if (
+        field === "saleStatus" &&
+        (/used\s*\/?\s*new|condition|車況|make|model|year|colour|color|cc/.test(
+          normalized,
+        ) ||
+          normalized === "狀態")
+      ) {
+        // Prefer exact "status"; avoid Chinese 狀態 alone (too generic in UI).
+        if (normalized !== "status" && normalized !== "stock status" && normalized !== "銷售狀態") {
+          continue;
+        }
       }
 
       if (score > 0 && (!best || score > best.score)) {
@@ -344,6 +358,34 @@ export function isNewStockCondition(value: unknown): boolean {
   return false;
 }
 
+/** Sold units should not appear in the public catalog. */
+export function isSoldStatus(value: unknown): boolean {
+  const raw = String(value ?? "").trim().toLowerCase();
+  if (!raw) return false;
+  return /\bsold\b|已售|售出/.test(raw);
+}
+
+/** Inventory year sheets, not the sales ledger. */
+export function isInventorySheetName(name: string): boolean {
+  const n = name.trim();
+  if (/selling\s*status|sales|ledger/i.test(n)) return false;
+  if (/車資料/.test(n)) return true;
+  if (/stock|inventory|庫存/i.test(n)) return true;
+  return false;
+}
+
+const YEAR_DATE_HEADER_BLOCK =
+  /^(d\/s|ds|arrival date|sold date|sell date|deposit date|examination date|registration date|total payment date|payment date|shipped|check list)$/i;
+
+function isBlockedYearHeader(header: string): boolean {
+  const n = normalizeHeader(header);
+  if (YEAR_DATE_HEADER_BLOCK.test(n)) return true;
+  if (/date|日期|sold|arrival|deposit|examination|registration|payment/.test(n) && !/manufacture|year|年份|年款|yom/.test(n)) {
+    return true;
+  }
+  return false;
+}
+
 export function buildHeaderMap(headers: string[]): {
   fieldToHeader: Partial<Record<ImportField, string>>;
   matched: string[];
@@ -487,6 +529,9 @@ function resolveYearHeader(
       .filter((v) => v !== "");
 
   const scoreColumn = (header: string) => {
+    if (isBlockedYearHeader(header)) {
+      return { hits: 0, headerLooksYear: false };
+    }
     let hits = 0;
     for (const row of rows) {
       if (cellToYear(row[header], { allowSerial: false }) > 0) hits += 1;
@@ -504,7 +549,7 @@ function resolveYearHeader(
   };
 
   const mapped = fieldToHeader.year;
-  if (mapped) {
+  if (mapped && !isBlockedYearHeader(mapped)) {
     const mappedHits = rows.filter(
       (row) => cellToYear(row[mapped], { allowSerial: true }) > 0,
     ).length;
@@ -515,6 +560,8 @@ function resolveYearHeader(
         samples: samplesFor(mapped),
       };
     }
+  } else if (mapped && isBlockedYearHeader(mapped)) {
+    delete fieldToHeader.year;
   }
 
   let best: { header: string; hits: number } | null = null;
@@ -566,7 +613,7 @@ function resolveYearHeader(
 export function mapSheetRows(
   rows: Record<string, unknown>[],
   headers: string[],
-  options?: { headerRowNumber?: number },
+  options?: { headerRowNumber?: number; sheetName?: string },
 ): {
   items: StockImportRow[];
   matched: string[];
@@ -575,8 +622,10 @@ export function mapSheetRows(
   yearDiscovered?: boolean;
   yearSamples?: string[];
   conditionColumn?: string;
+  statusColumn?: string;
   newCount?: number;
   usedSkippedCount?: number;
+  soldSkippedCount?: number;
 } {
   const { fieldToHeader, matched, unmatched } = buildHeaderMap(headers);
   const yearResolved = resolveYearHeader(rows, headers, fieldToHeader);
@@ -588,10 +637,13 @@ export function mapSheetRows(
   }
 
   const conditionHeader = fieldToHeader.condition;
+  const statusHeader = fieldToHeader.saleStatus;
   const items: StockImportRow[] = [];
   const dataStart = options?.headerRowNumber ?? 1;
+  const sheetName = options?.sheetName;
   let newCount = 0;
   let usedSkippedCount = 0;
+  let soldSkippedCount = 0;
 
   rows.forEach((row, index) => {
     const rowNumber = dataStart + index + 1;
@@ -605,21 +657,32 @@ export function mapSheetRows(
     const stockCondition = conditionHeader
       ? String(pickRawField(row, fieldToHeader, "condition") ?? "").trim()
       : "";
+    const saleStatus = statusHeader
+      ? String(pickRawField(row, fieldToHeader, "saleStatus") ?? "").trim()
+      : "";
+
+    // Skip blank spacer rows
+    if (!brand && !model && !stockCondition) return;
 
     // Stock list often leaves Make / Year / cc blank — infer from Model.
     if (!brand && model) brand = inferBrandFromModel(model);
     if (!displacement && model) displacement = inferCcFromModel(model);
     if (!year || year < 1980 || year > 2100) year = 0;
 
+    const base = {
+      rowNumber,
+      brand: brand || "未知品牌",
+      model: model || "未知車型",
+      year,
+      color,
+      displacement,
+      stockCondition: stockCondition || undefined,
+      sheetName,
+    };
+
     if (!conditionHeader) {
       items.push({
-        rowNumber,
-        brand: brand || "未知品牌",
-        model: model || "未知車型",
-        year,
-        color,
-        displacement,
-        stockCondition: "",
+        ...base,
         skipped: "缺少 USED/NEW 欄（暫只匯入 new）",
       });
       return;
@@ -628,21 +691,26 @@ export function mapSheetRows(
     if (!isNewStockCondition(stockCondition)) {
       usedSkippedCount += 1;
       items.push({
-        rowNumber,
-        brand: brand || "未知品牌",
-        model: model || "未知車型",
-        year,
-        color,
-        displacement,
+        ...base,
         stockCondition: stockCondition || "空白",
         skipped: `USED/NEW=${stockCondition || "空白"}（暫只匯入 new）`,
       });
       return;
     }
 
+    if (isSoldStatus(saleStatus)) {
+      soldSkippedCount += 1;
+      items.push({
+        ...base,
+        stockCondition: stockCondition || "new",
+        skipped: `已售出（Status=${saleStatus}）`,
+      });
+      return;
+    }
+
     if (!brand && !model) {
       items.push({
-        rowNumber,
+        ...base,
         brand: "",
         model: "",
         year: 0,
@@ -656,12 +724,9 @@ export function mapSheetRows(
 
     newCount += 1;
     items.push({
-      rowNumber,
+      ...base,
       brand: brand || "未知品牌",
       model: model || "未知車型",
-      year,
-      color,
-      displacement,
       stockCondition: stockCondition || "new",
     });
   });
@@ -674,9 +739,102 @@ export function mapSheetRows(
     yearDiscovered: yearResolved.discovered,
     yearSamples: yearResolved.samples,
     conditionColumn: conditionHeader,
+    statusColumn: statusHeader,
     newCount,
     usedSkippedCount,
+    soldSkippedCount,
   };
+}
+
+export type WorkbookImportResult = {
+  items: StockImportRow[];
+  sheets: Array<{
+    sheetName: string;
+    headerRowNumber: number;
+    detectedHeaders: string[];
+    totalRows: number;
+    validCount: number;
+    skippedCount: number;
+    newCount: number;
+    usedSkippedCount: number;
+    soldSkippedCount: number;
+    yearColumn?: string;
+    conditionColumn?: string;
+    matchedColumns: string[];
+    unmatchedColumns: string[];
+  }>;
+  skippedSheets: string[];
+};
+
+/**
+ * Parse Stock list.xlsx: inventory year sheets with USED/NEW,
+ * skipping the sales ledger (Bike Selling Status).
+ */
+export function parseStockWorkbook(aoaBySheet: Array<{
+  sheetName: string;
+  aoa: unknown[][];
+}>): WorkbookImportResult {
+  const items: StockImportRow[] = [];
+  const sheets: WorkbookImportResult["sheets"] = [];
+  const skippedSheets: string[] = [];
+
+  for (const { sheetName, aoa } of aoaBySheet) {
+    if (!aoa.length) {
+      skippedSheets.push(`${sheetName}（空白）`);
+      continue;
+    }
+
+    const table = extractTableFromAoA(aoa);
+    const hasConditionHeader = table.headers.some(
+      (header) => findFieldForHeader(header) === "condition",
+    );
+    const inventoryLike =
+      isInventorySheetName(sheetName) || hasConditionHeader;
+
+    if (!inventoryLike) {
+      skippedSheets.push(`${sheetName}（非庫存表）`);
+      continue;
+    }
+
+    if (!hasConditionHeader) {
+      skippedSheets.push(`${sheetName}（無 USED/NEW）`);
+      continue;
+    }
+
+    if (table.rows.length === 0) {
+      skippedSheets.push(`${sheetName}（無資料列）`);
+      continue;
+    }
+
+    const mapped = mapSheetRows(table.rows, table.headers, {
+      headerRowNumber: table.headerRowNumber,
+      sheetName,
+    });
+    const valid = mapped.items.filter((item) => !item.skipped);
+    const skipped = mapped.items.filter((item) => item.skipped);
+
+    sheets.push({
+      sheetName,
+      headerRowNumber: table.headerRowNumber,
+      detectedHeaders: table.headers.filter(
+        (header) => !header.startsWith("__EMPTY"),
+      ),
+      totalRows: table.rows.length,
+      validCount: valid.length,
+      skippedCount: skipped.length,
+      newCount: mapped.newCount ?? 0,
+      usedSkippedCount: mapped.usedSkippedCount ?? 0,
+      soldSkippedCount: mapped.soldSkippedCount ?? 0,
+      yearColumn: mapped.yearColumn,
+      conditionColumn: mapped.conditionColumn,
+      matchedColumns: mapped.matched,
+      unmatchedColumns: mapped.unmatched,
+    });
+
+    items.push(...mapped.items);
+  }
+
+  return { items, sheets, skippedSheets };
 }
 
 const PLACEHOLDER_IMAGE =
