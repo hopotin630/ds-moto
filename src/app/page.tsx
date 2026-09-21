@@ -13,37 +13,25 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="relative min-h-[88vh] overflow-hidden bg-asphalt text-white">
+      <section className="relative min-h-[78vh] overflow-hidden bg-asphalt text-white sm:min-h-[88vh]">
         <Image
-          src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=80"
-          alt="電單車展間氣氛"
+          src="/brand/ds-moto-hero.png"
+          alt={`${company.name}：香港電單車新車與二手車展示`}
           fill
           priority
-          className="animate-kenburns object-cover"
+          className="animate-kenburns object-cover object-left"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-asphalt via-asphalt/78 to-asphalt/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-asphalt via-transparent to-asphalt/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-asphalt via-asphalt/25 to-transparent" />
 
-        <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
-          <Image
-            src="/brand/ds-moto-logo.png"
-            alt={`${company.name} logo`}
-            width={280}
-            height={150}
-            priority
-            className="animate-rise h-16 w-auto sm:h-24 md:h-28"
-          />
-          <p className="animate-rise mt-4 font-display text-3xl tracking-wide text-white/90 sm:text-4xl">
-            {company.name}
-          </p>
-          <h1 className="animate-rise-delay mt-4 max-w-xl text-balance text-xl font-medium text-white/90 sm:text-2xl">
-            {company.tagline}
+        <div className="relative mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:min-h-[88vh] sm:px-6 sm:pb-20">
+          <h1 className="sr-only">
+            {company.name}｜{company.tagline}
           </h1>
-          <p className="animate-rise-delay mt-3 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
-            純目錄展示，不含線上購買。歡迎電話或來店諮詢車況與賞車時間。
+          <p className="animate-rise max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">
+            純目錄展示，不含線上購買。歡迎電話或來店諮詢。
           </p>
-          <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
+          <div className="animate-rise-delay mt-6 flex flex-wrap gap-3">
             <Link
               href="/cars?condition=new"
               className={cn(
