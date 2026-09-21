@@ -2,7 +2,7 @@ import { writeFile } from "fs/promises";
 import { NextResponse } from "next/server";
 import * as XLSX from "xlsx";
 import { requireAdmin } from "@/lib/auth";
-import { parseStockWorkbook } from "@/lib/stock-import";
+import { dedupeStockModels, parseStockWorkbook } from "@/lib/stock-import";
 
 export const runtime = "nodejs";
 
@@ -68,9 +68,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const valid = parsed.items.filter((item) => !item.skipped);
-  const skipped = parsed.items.filter((item) => item.skipped);
-  const withYear = valid.filter((item) => item.year > 0).length;
+  const rawValid = parsed.items.filter((item) => !item.skipped);
+  const { unique, duplicateCount } = dedupeStockModels(rawValid);
+  const withYear = unique.filter((item) => item.year > 0).length;
   const newCount = parsed.sheets.reduce((sum, sheet) => sum + sheet.newCount, 0);
   const usedSkippedCount = parsed.sheets.reduce(
     (sum, sheet) => sum + sheet.usedSkippedCount,
@@ -89,8 +89,10 @@ export async function POST(request: Request) {
     headerRowNumber: primary?.headerRowNumber,
     detectedHeaders: primary?.detectedHeaders ?? [],
     totalRows: parsed.sheets.reduce((sum, sheet) => sum + sheet.totalRows, 0),
-    validCount: valid.length,
-    skippedCount: skipped.length,
+    rawValidCount: rawValid.length,
+    validCount: unique.length,
+    skippedCount: parsed.items.length - rawValid.length,
+    duplicateMergedCount: duplicateCount,
     yearCount: withYear,
     yearColumn: primary?.yearColumn ?? null,
     yearDiscovered: false,
@@ -103,6 +105,7 @@ export async function POST(request: Request) {
     unmatchedColumns: primary?.unmatchedColumns ?? [],
     sheets: parsed.sheets,
     skippedSheets: parsed.skippedSheets,
-    items: parsed.items,
+    // Importable unique models only (duplicates already merged).
+    items: unique,
   });
 }

@@ -20,6 +20,8 @@ type PreviewResponse = {
   newCount?: number;
   usedSkippedCount?: number;
   soldSkippedCount?: number;
+  rawValidCount?: number;
+  duplicateMergedCount?: number;
   matchedColumns: string[];
   unmatchedColumns: string[];
   sheets?: Array<{
@@ -137,7 +139,8 @@ export function StockImportPanel() {
           <code className="mx-1">cc</code>
         </p>
         <p className="text-xs text-muted-foreground">
-          目前只匯入 <strong>USED/NEW = new</strong> 且尚未售出（Status 不含 sold）的列。
+          目前只匯入 <strong>USED/NEW = new</strong> 且尚未售出的列；
+          <strong>同品牌＋車型只保留一款</strong>，不同顏色合併寫入顏色欄。
         </p>
         {loading ? <p className="text-sm text-muted-foreground">讀取中…</p> : null}
       </div>
@@ -152,18 +155,19 @@ export function StockImportPanel() {
                 : ""}
             </p>
             <p className="mt-1">
-              共 {preview.totalRows} 列　可匯入 {preview.validCount}　略過{" "}
-              {preview.skippedCount}
-              {typeof preview.newCount === "number"
-                ? `　new 可售 ${preview.newCount}`
-                : ""}
-              {typeof preview.usedSkippedCount === "number" &&
-              preview.usedSkippedCount > 0
-                ? `　非 new ${preview.usedSkippedCount}`
+              庫存列 {preview.rawValidCount ?? preview.totalRows}　合併後{" "}
+              <strong>{preview.validCount} 款</strong>可匯入
+              {typeof preview.duplicateMergedCount === "number" &&
+              preview.duplicateMergedCount > 0
+                ? `　同款合併 ${preview.duplicateMergedCount} 筆`
                 : ""}
               {typeof preview.soldSkippedCount === "number" &&
               preview.soldSkippedCount > 0
                 ? `　已售略過 ${preview.soldSkippedCount}`
+                : ""}
+              {typeof preview.usedSkippedCount === "number" &&
+              preview.usedSkippedCount > 0
+                ? `　非 new ${preview.usedSkippedCount}`
                 : ""}
               {typeof preview.yearCount === "number"
                 ? `　有年份 ${preview.yearCount}`
@@ -213,7 +217,7 @@ export function StockImportPanel() {
                 checked={mode === "merge"}
                 onChange={() => setMode("merge")}
               />
-              合併（同品牌＋車型＋年份則更新，其餘新增）
+              合併（同品牌＋車型則更新，其餘新增）
             </label>
             <label className="flex items-center gap-2 text-sm">
               <input
@@ -287,7 +291,7 @@ export function StockImportPanel() {
           >
             {importing
               ? "匯入中…"
-              : `確認匯入 ${validItems.length} 台新車`}
+              : `確認匯入 ${validItems.length} 款新車`}
           </button>
         </div>
       ) : null}

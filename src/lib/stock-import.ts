@@ -837,14 +837,86 @@ export function parseStockWorkbook(aoaBySheet: Array<{
   return { items, sheets, skippedSheets };
 }
 
+function normalizeModelKey(brand: string, model: string): string {
+  return `${brand.trim().toLowerCase()}::${model.trim().toLowerCase()}`;
+}
+
+function mergeColorValues(colors: string[]): string {
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+  for (const raw of colors) {
+    const parts = raw
+      .split(/[/|,、]| and /i)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    for (const part of parts.length ? parts : [raw.trim()]) {
+      if (!part || part === "0" || part === "-") continue;
+      const key = part.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      ordered.push(part);
+    }
+  }
+  return ordered.join(" / ");
+}
+
+/**
+ * One catalog entry per Make+Model. Colours merge into the colour field;
+ * prefer the newest year and first known cc.
+ */
+export function dedupeStockModels(items: StockImportRow[]): {
+  unique: StockImportRow[];
+  duplicateCount: number;
+} {
+  const groups = new Map<string, StockImportRow[]>();
+  for (const item of items) {
+    if (item.skipped) continue;
+    const key = normalizeModelKey(item.brand, item.model);
+    const list = groups.get(key) ?? [];
+    list.push(item);
+    groups.set(key, list);
+  }
+
+  const unique: StockImportRow[] = [];
+  let duplicateCount = 0;
+
+  for (const group of groups.values()) {
+    duplicateCount += Math.max(0, group.length - 1);
+    // Prefer newer sheet / higher year rows first.
+    const sorted = [...group].sort((a, b) => {
+      if (a.year !== b.year) return b.year - a.year;
+      return (b.sheetName || "").localeCompare(a.sheetName || "");
+    });
+    const primary = sorted[0];
+    const colors = mergeColorValues(sorted.map((row) => row.color || ""));
+    const displacement =
+      sorted.find((row) => row.displacement)?.displacement || "";
+    const year = Math.max(0, ...sorted.map((row) => row.year || 0));
+
+    unique.push({
+      ...primary,
+      year,
+      color: colors,
+      displacement,
+      stockCondition: primary.stockCondition || "new",
+    });
+  }
+
+  unique.sort((a, b) => {
+    const brand = a.brand.localeCompare(b.brand, "en");
+    if (brand !== 0) return brand;
+    return a.model.localeCompare(b.model, "en");
+  });
+
+  return { unique, duplicateCount };
+}
+
 const PLACEHOLDER_IMAGE =
   "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80";
 
 export function stockRowToCar(row: StockImportRow, existingId?: string): Car {
   const yearLabel = row.year > 0 ? String(row.year) : "";
-  const bits = [yearLabel, row.color || "", row.displacement || ""].filter(
-    Boolean,
-  );
+  const bits = [yearLabel, row.displacement || ""].filter(Boolean);
 
   return {
     id: existingId || slugifyId(row.brand, row.model, row.year),
@@ -876,10 +948,7 @@ export function findExistingCarId(
   const hit = cars.find((car) => {
     if (car.condition !== "new") return false;
     if (car.brand.toLowerCase() !== row.brand.toLowerCase()) return false;
-    if (car.model.toLowerCase() !== row.model.toLowerCase()) return false;
-    if (row.year > 0) return car.year === row.year;
-    // Unknown year: prefer an existing row that also has no year.
-    return car.year <= 0;
+    return car.model.toLowerCase() === row.model.toLowerCase();
   });
   return hit?.id;
 }
