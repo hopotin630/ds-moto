@@ -12,11 +12,19 @@ export default async function AdminNewCarPage() {
       <div>
         <h1 className="font-display text-3xl">新增車款</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          可上傳照片，或貼上圖片網址。若有 Stock list.xlsx，也可到{" "}
+          這頁是手動新增單一車款。匯入 Stock list 後請到{" "}
+          <a href="/admin/cars" className="text-signal underline">
+            車款管理
+          </a>{" "}
+          或前台{" "}
+          <a href="/cars?condition=new" className="text-signal underline">
+            新車目錄
+          </a>{" "}
+          查看；也可再到{" "}
           <a href="/admin/import" className="text-signal underline">
             匯入庫存表
-          </a>{" "}
-          一次匯入多台新車。
+          </a>
+          。
         </p>
       </div>
       <CarForm mode="create" />
