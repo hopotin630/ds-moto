@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "/cars?condition=new", label: "新車" },
   { href: "/cars?condition=used", label: "二手車" },
+  { href: "/cars?brand=CFMOTO", label: "CFMOTO" },
+  { href: "/cars?brand=ZXMOTO", label: "ZXMOTO" },
   { href: "/cars", label: "全部車款" },
   { href: "/contact", label: "聯絡我們" },
 ];
@@ -29,12 +31,12 @@ export async function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="主要選單">
+        <nav className="hidden items-center gap-5 xl:gap-6 lg:flex" aria-label="主要選單">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-white/75 transition hover:text-white"
+              className="text-sm tracking-wide text-white/75 transition hover:text-white"
             >
               {link.label}
             </Link>
