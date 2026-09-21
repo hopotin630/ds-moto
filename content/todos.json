@@ -1,0 +1,32 @@
+[
+  {
+    "id": "todo-change-password",
+    "title": "更改後台預設密碼（ADMIN_PASSWORD）",
+    "done": false,
+    "createdAt": "2026-09-21T00:00:00.000Z"
+  },
+  {
+    "id": "todo-import-stock",
+    "title": "下載並匯入 Stock list.xlsx 新車庫存",
+    "done": false,
+    "createdAt": "2026-09-21T00:00:00.000Z"
+  },
+  {
+    "id": "todo-upload-photos",
+    "title": "替車款補上實車照片",
+    "done": false,
+    "createdAt": "2026-09-21T00:00:00.000Z"
+  },
+  {
+    "id": "todo-used-bikes",
+    "title": "新增二手車資料",
+    "done": false,
+    "createdAt": "2026-09-21T00:00:00.000Z"
+  },
+  {
+    "id": "todo-review-contact",
+    "title": "確認電話、WhatsApp、地圖與營業時間",
+    "done": true,
+    "createdAt": "2026-09-21T00:00:00.000Z"
+  }
+]

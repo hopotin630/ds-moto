@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/admin", label: "總覽" },
+  { href: "/admin/todos", label: "To-do" },
   { href: "/admin/cars", label: "車款管理" },
   { href: "/admin/cars/new", label: "新增車款" },
   { href: "/admin/import", label: "匯入庫存表" },
