@@ -11,27 +11,37 @@ import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-function groupByBrand(cars: Car[]): Array<{ brand: string; cars: Car[] }> {
-  const map = new Map<string, Car[]>();
+type AdminCarsPageProps = {
+  searchParams: Promise<{ brand?: string }>;
+};
+
+function groupBrandSummaries(
+  cars: Car[],
+): Array<{ brand: string; count: number; cover?: Car }> {
+  const map = new Map<string, { count: number; cover?: Car }>();
   for (const car of cars) {
     const key = car.brand.trim() || "其他";
-    const list = map.get(key) ?? [];
-    list.push(car);
-    map.set(key, list);
+    const current = map.get(key) ?? { count: 0 };
+    current.count += 1;
+    if (!current.cover) current.cover = car;
+    map.set(key, current);
   }
   return [...map.entries()]
     .sort(([a], [b]) => a.localeCompare(b, "en", { sensitivity: "base" }))
-    .map(([brand, list]) => ({
-      brand,
-      cars: list.sort((a, b) => a.model.localeCompare(b.model, "en")),
-    }));
+    .map(([brand, info]) => ({ brand, ...info }));
 }
 
-export default async function AdminCarsPage() {
+export default async function AdminCarsPage({
+  searchParams,
+}: AdminCarsPageProps) {
   if (!(await isAdminAuthenticated())) redirect("/admin/login");
+  const params = await searchParams;
+  const brand = params.brand?.trim();
+  const hasBrand = Boolean(brand && brand !== "all");
+
   const cars = await getCars();
-  const grouped = groupByBrand(cars);
   const newCount = cars.filter((car) => car.condition === "new").length;
+  const brandSummaries = groupBrandSummaries(cars);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-10">
@@ -39,8 +49,9 @@ export default async function AdminCarsPage() {
         <div>
           <h1 className="font-display text-3xl">車款管理</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            按品牌分類 · 共 {cars.length} 款
-            {newCount ? `（新車 ${newCount}）` : ""} · {grouped.length} 個品牌
+            {hasBrand
+              ? `${brand} · 共 ${cars.filter((car) => car.brand === brand).length} 款`
+              : `先選品牌 · 共 ${cars.length} 款${newCount ? `（新車 ${newCount}）` : ""} · ${brandSummaries.length} 個品牌`}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -70,51 +81,86 @@ export default async function AdminCarsPage() {
           </a>{" "}
           或手動新增。
         </p>
+      ) : !hasBrand ? (
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            Step 1：選擇品牌後再管理該品牌車款。
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {brandSummaries.map((item) => (
+              <Link
+                key={item.brand}
+                href={`/admin/cars?brand=${encodeURIComponent(item.brand)}`}
+                className="flex items-center gap-4 rounded-md border bg-card p-3 transition hover:border-signal/40"
+              >
+                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded bg-mist">
+                  {item.cover?.image ? (
+                    <Image
+                      src={item.cover.image}
+                      alt={item.brand}
+                      fill
+                      className="object-cover"
+                      sizes="96px"
+                      unoptimized={shouldUnoptimizeImage(item.cover.image)}
+                    />
+                  ) : null}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-xl">{item.brand}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {item.count} 款 →
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
       ) : (
-        <div className="space-y-8">
-          {grouped.map((group) => (
-            <section key={group.brand} className="space-y-3">
-              <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-2">
-                <h2 className="font-display text-xl">{group.brand}</h2>
-                <span className="text-xs text-muted-foreground">
-                  {group.cars.length} 款
-                </span>
-              </div>
-              <div className="space-y-3">
-                {group.cars.map((car) => (
-                  <Link
-                    key={car.id}
-                    href={`/admin/cars/${car.id}`}
-                    className="flex gap-4 rounded-md border bg-card p-3 transition hover:border-signal/40"
-                  >
-                    <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded bg-mist">
-                      {car.image ? (
-                        <Image
-                          src={car.image}
-                          alt={car.imageAlt}
-                          fill
-                          className="object-cover"
-                          sizes="112px"
-                          unoptimized={shouldUnoptimizeImage(car.image)}
-                        />
-                      ) : null}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs text-muted-foreground">
-                        {car.condition === "new" ? "新車" : "二手車"} ·{" "}
-                        {formatYear(car.year)}
-                      </p>
-                      <p className="truncate font-medium">{car.model}</p>
-                      <p className="text-sm text-signal">
-                        {formatPrice(car.price)}
-                        {car.color ? ` · ${car.color}` : ""}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          ))}
+        <div className="space-y-4">
+          <p>
+            <Link
+              href="/admin/cars"
+              className="text-sm text-signal underline-offset-4 hover:underline"
+            >
+              ← 返回品牌列表
+            </Link>
+          </p>
+          <div className="space-y-3">
+            {cars
+              .filter((car) => car.brand === brand)
+              .sort((a, b) => a.model.localeCompare(b.model, "en"))
+              .map((car) => (
+                <Link
+                  key={car.id}
+                  href={`/admin/cars/${car.id}`}
+                  className="flex gap-4 rounded-md border bg-card p-3 transition hover:border-signal/40"
+                >
+                  <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded bg-mist">
+                    {car.image ? (
+                      <Image
+                        src={car.image}
+                        alt={car.imageAlt}
+                        fill
+                        className="object-cover"
+                        sizes="112px"
+                        unoptimized={shouldUnoptimizeImage(car.image)}
+                      />
+                    ) : null}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-muted-foreground">
+                      {car.condition === "new" ? "新車" : "二手車"} ·{" "}
+                      {formatYear(car.year)}
+                    </p>
+                    <p className="truncate font-medium">{car.model}</p>
+                    <p className="text-sm text-signal">
+                      {formatPrice(car.price)}
+                      {car.color ? ` · ${car.color}` : ""}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+          </div>
         </div>
       )}
     </div>
