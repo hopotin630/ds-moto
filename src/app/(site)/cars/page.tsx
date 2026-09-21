@@ -1,16 +1,18 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CarCard } from "@/components/car-card";
 import { CarFilters } from "@/components/car-filters";
 import { getBrands, getCars } from "@/lib/content";
+import { shouldUnoptimizeImage } from "@/lib/image";
 import type { Car, CarCondition } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "車款目錄",
-  description: "瀏覽 D'S MOTO 電單車新車與二手車展示目錄。",
+  description: "先選品牌，再瀏覽 D'S MOTO 電單車車款。",
 };
 
 type CarsPageProps = {
@@ -25,20 +27,33 @@ function isCondition(value?: string): value is CarCondition {
   return value === "new" || value === "used";
 }
 
-function groupByBrand(cars: Car[]): Array<{ brand: string; cars: Car[] }> {
-  const map = new Map<string, Car[]>();
+function buildQuery(parts: {
+  condition?: string;
+  brand?: string;
+  q?: string;
+}): string {
+  const params = new URLSearchParams();
+  if (parts.condition) params.set("condition", parts.condition);
+  if (parts.brand) params.set("brand", parts.brand);
+  if (parts.q) params.set("q", parts.q);
+  const text = params.toString();
+  return text ? `?${text}` : "";
+}
+
+function groupBrandSummaries(
+  cars: Car[],
+): Array<{ brand: string; count: number; cover?: Car }> {
+  const map = new Map<string, { count: number; cover?: Car }>();
   for (const car of cars) {
     const key = car.brand.trim() || "其他";
-    const list = map.get(key) ?? [];
-    list.push(car);
-    map.set(key, list);
+    const current = map.get(key) ?? { count: 0 };
+    current.count += 1;
+    if (!current.cover) current.cover = car;
+    map.set(key, current);
   }
   return [...map.entries()]
     .sort(([a], [b]) => a.localeCompare(b, "en", { sensitivity: "base" }))
-    .map(([brand, list]) => ({
-      brand,
-      cars: list.sort((a, b) => a.model.localeCompare(b.model, "en")),
-    }));
+    .map(([brand, info]) => ({ brand, ...info }));
 }
 
 export default async function CarsPage({ searchParams }: CarsPageProps) {
@@ -46,15 +61,94 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
   const condition = isCondition(params.condition) ? params.condition : undefined;
   const brand = params.brand?.trim();
   const q = params.q?.trim().toLowerCase();
+  const hasBrand = Boolean(brand && brand !== "all");
 
   const [cars, brands] = await Promise.all([
     getCars(),
     getBrands(condition),
   ]);
 
-  const filtered = cars.filter((car) => {
+  const scoped = cars.filter((car) => {
     if (condition && car.condition !== condition) return false;
-    if (brand && brand !== "all" && car.brand !== brand) return false;
+    return true;
+  });
+
+  const title =
+    condition === "new"
+      ? "新車目錄"
+      : condition === "used"
+        ? "二手車目錄"
+        : "車款目錄";
+
+  // Step 1: brand index — no car grid yet
+  if (!hasBrand && !q) {
+    const brandSummaries = groupBrandSummaries(scoped);
+
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+        <div className="max-w-2xl">
+          <p className="text-xs tracking-[0.24em] text-muted-foreground uppercase">
+            Step 1 · Brands
+          </p>
+          <h1 className="mt-2 font-display text-4xl sm:text-5xl">{title}</h1>
+          <p className="mt-3 text-muted-foreground">
+            請先選擇品牌，再查看該品牌車款。目前 {brandSummaries.length}{" "}
+            個品牌、{scoped.length} 款。
+          </p>
+        </div>
+
+        <div className="mt-8">
+          <Suspense
+            fallback={
+              <div className="h-20 animate-pulse rounded-md border border-border/80 bg-card/50" />
+            }
+          >
+            <CarFilters brands={brands} mode="brands" />
+          </Suspense>
+        </div>
+
+        {brandSummaries.length === 0 ? (
+          <div className="mt-12 rounded-md border border-dashed border-border bg-card/50 px-6 py-16 text-center">
+            <p className="font-display text-2xl">目前沒有品牌資料</p>
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {brandSummaries.map((item) => (
+              <Link
+                key={item.brand}
+                href={`/cars${buildQuery({ condition, brand: item.brand })}`}
+                className="group overflow-hidden rounded-md border border-border/80 bg-card/80 transition hover:-translate-y-0.5 hover:border-signal/40"
+              >
+                <div className="relative aspect-[16/10] bg-mist">
+                  {item.cover?.image ? (
+                    <Image
+                      src={item.cover.image}
+                      alt={item.brand}
+                      fill
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      unoptimized={shouldUnoptimizeImage(item.cover.image)}
+                    />
+                  ) : null}
+                  <div className="absolute inset-0 bg-gradient-to-t from-asphalt/70 via-asphalt/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                    <p className="font-display text-2xl">{item.brand}</p>
+                    <p className="mt-1 text-sm text-white/75">
+                      {item.count} 款車型 →
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Step 2: models for one brand (or search results)
+  const filtered = scoped.filter((car) => {
+    if (hasBrand && car.brand !== brand) return false;
     if (q) {
       const haystack =
         `${car.brand} ${car.model} ${car.year} ${car.fuel} ${car.color}`.toLowerCase();
@@ -63,107 +157,60 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
     return true;
   });
 
-  const grouped = groupByBrand(filtered);
-  const showBrandNav = !brand || brand === "all";
-
-  const title =
-    condition === "new"
-      ? "新車目錄"
-      : condition === "used"
-        ? "二手車目錄"
-        : "全部車款";
-
-  const conditionQuery = condition ? `condition=${condition}&` : "";
+  const models = [...filtered].sort((a, b) =>
+    a.model.localeCompare(b.model, "en"),
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="max-w-2xl">
         <p className="text-xs tracking-[0.24em] text-muted-foreground uppercase">
-          Catalog
+          Step 2 · Models
         </p>
-        <h1 className="mt-2 font-display text-4xl sm:text-5xl">{title}</h1>
+        <h1 className="mt-2 font-display text-4xl sm:text-5xl">
+          {hasBrand ? brand : title}
+        </h1>
         <p className="mt-3 text-muted-foreground">
-          先按品牌分類，共 {filtered.length} 款、{grouped.length} 個品牌。
+          {hasBrand
+            ? `${brand} 共 ${models.length} 款車型。`
+            : `搜尋結果 ${models.length} 款。`}
+        </p>
+        <p className="mt-3">
+          <Link
+            href={`/cars${buildQuery({ condition })}`}
+            className="text-sm text-signal underline-offset-4 hover:underline"
+          >
+            ← 返回品牌列表
+          </Link>
         </p>
       </div>
 
       <div className="mt-8">
         <Suspense
           fallback={
-            <div className="h-28 animate-pulse rounded-md border border-border/80 bg-card/50" />
+            <div className="h-20 animate-pulse rounded-md border border-border/80 bg-card/50" />
           }
         >
-          <CarFilters brands={brands} />
+          <CarFilters brands={brands} mode="models" />
         </Suspense>
       </div>
 
-      {showBrandNav && brands.length > 0 ? (
-        <nav
-          aria-label="品牌分類"
-          className="mt-6 flex flex-wrap gap-2 border-b border-border/70 pb-5"
-        >
-          {grouped.map((group) => (
-            <a
-              key={group.brand}
-              href={`#brand-${encodeURIComponent(group.brand)}`}
-              className="rounded-md border border-border/80 bg-card/70 px-3 py-1.5 text-sm text-foreground transition hover:border-signal/50 hover:text-signal"
-            >
-              {group.brand}
-              <span className="ml-1.5 text-xs text-muted-foreground">
-                {group.cars.length}
-              </span>
-            </a>
-          ))}
-        </nav>
-      ) : null}
-
-      {filtered.length === 0 ? (
+      {models.length === 0 ? (
         <div className="mt-12 rounded-md border border-dashed border-border bg-card/50 px-6 py-16 text-center">
-          <p className="font-display text-2xl">目前沒有符合的車款</p>
+          <p className="font-display text-2xl">此品牌目前沒有車款</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            請調整篩選條件，或改為查看全部車款。
+            <Link
+              href={`/cars${buildQuery({ condition })}`}
+              className="text-signal underline"
+            >
+              返回品牌列表
+            </Link>
           </p>
         </div>
       ) : (
-        <div className="mt-10 space-y-14">
-          {grouped.map((group) => (
-            <section
-              key={group.brand}
-              id={`brand-${encodeURIComponent(group.brand)}`}
-              className="scroll-mt-28"
-            >
-              <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-border/60 pb-3">
-                <div>
-                  <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">
-                    Brand
-                  </p>
-                  <h2 className="mt-1 font-display text-3xl">{group.brand}</h2>
-                </div>
-                <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                  <span>{group.cars.length} 款</span>
-                  {showBrandNav ? (
-                    <Link
-                      href={`/cars?${conditionQuery}brand=${encodeURIComponent(group.brand)}`}
-                      className="text-signal underline-offset-4 hover:underline"
-                    >
-                      只看此品牌
-                    </Link>
-                  ) : (
-                    <Link
-                      href={`/cars${condition ? `?condition=${condition}` : ""}`}
-                      className="text-signal underline-offset-4 hover:underline"
-                    >
-                      看全部品牌
-                    </Link>
-                  )}
-                </div>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {group.cars.map((car) => (
-                  <CarCard key={car.id} car={car} />
-                ))}
-              </div>
-            </section>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {models.map((car) => (
+            <CarCard key={car.id} car={car} />
           ))}
         </div>
       )}

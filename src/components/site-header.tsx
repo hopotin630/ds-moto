@@ -1,20 +1,15 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { buttonVariants } from "@/components/ui/button";
-import { getBrands, getCompany } from "@/lib/content";
+import { getCompany } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export async function SiteHeader() {
-  const [company, brands] = await Promise.all([getCompany(), getBrands("new")]);
-  const brandLinks = brands.slice(0, 6).map((brand) => ({
-    href: `/cars?condition=new&brand=${encodeURIComponent(brand)}`,
-    label: brand,
-  }));
+  const company = await getCompany();
 
   const links = [
-    { href: "/cars?condition=new", label: "新車" },
-    { href: "/cars?condition=used", label: "二手車" },
-    ...brandLinks,
+    { href: "/cars?condition=new", label: "新車品牌" },
+    { href: "/cars?condition=used", label: "二手車品牌" },
     { href: "/cars", label: "全部品牌" },
     { href: "/contact", label: "聯絡我們" },
   ];
@@ -35,7 +30,7 @@ export async function SiteHeader() {
         </Link>
 
         <nav
-          className="hidden items-center gap-4 xl:gap-5 lg:flex"
+          className="hidden items-center gap-5 xl:gap-6 lg:flex"
           aria-label="主要選單"
         >
           {links.map((link) => (

@@ -13,9 +13,10 @@ import {
 
 type CarFiltersProps = {
   brands: string[];
+  mode?: "brands" | "models";
 };
 
-export function CarFilters({ brands }: CarFiltersProps) {
+export function CarFilters({ brands, mode = "brands" }: CarFiltersProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
@@ -24,13 +25,9 @@ export function CarFilters({ brands }: CarFiltersProps) {
   const brand = searchParams.get("brand") ?? "all";
   const q = searchParams.get("q") ?? "";
 
-  function update(key: string, value: string) {
+  function pushParams(mutate: (params: URLSearchParams) => void) {
     const params = new URLSearchParams(searchParams.toString());
-    if (!value || value === "all") {
-      params.delete(key);
-    } else {
-      params.set(key, value);
-    }
+    mutate(params);
     startTransition(() => {
       router.push(`/cars?${params.toString()}`);
     });
@@ -38,41 +35,24 @@ export function CarFilters({ brands }: CarFiltersProps) {
 
   return (
     <div
-      className={`grid gap-3 rounded-md border border-border/80 bg-card/70 p-4 sm:grid-cols-3 ${
-        isPending ? "opacity-70" : ""
-      }`}
+      className={`grid gap-3 rounded-md border border-border/80 bg-card/70 p-4 ${
+        mode === "models" ? "sm:grid-cols-3" : "sm:grid-cols-2"
+      } ${isPending ? "opacity-70" : ""}`}
     >
-      <div className="space-y-1.5">
-        <label htmlFor="brand" className="text-xs text-muted-foreground">
-          品牌（優先）
-        </label>
-        <Select
-          value={brand}
-          onValueChange={(value) => update("brand", value ?? "all")}
-        >
-          <SelectTrigger id="brand" className="w-full bg-background/80">
-            <SelectValue>
-              {brand === "all" ? "全部品牌" : brand}
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">全部品牌</SelectItem>
-            {brands.map((item) => (
-              <SelectItem key={item} value={item}>
-                {item}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
       <div className="space-y-1.5">
         <label htmlFor="condition" className="text-xs text-muted-foreground">
           車況
         </label>
         <Select
           value={condition}
-          onValueChange={(value) => update("condition", value ?? "all")}
+          onValueChange={(value) =>
+            pushParams((params) => {
+              if (!value || value === "all") params.delete("condition");
+              else params.set("condition", value);
+              // Switching condition returns to brand list.
+              if (mode === "brands") params.delete("brand");
+            })
+          }
         >
           <SelectTrigger id="condition" className="w-full bg-background/80">
             <SelectValue>
@@ -91,26 +71,77 @@ export function CarFilters({ brands }: CarFiltersProps) {
         </Select>
       </div>
 
-      <div className="space-y-1.5">
-        <label htmlFor="q" className="text-xs text-muted-foreground">
-          搜尋車款
-        </label>
-        <Input
-          id="q"
-          defaultValue={q}
-          placeholder="例如 NMAX、CB400"
-          className="bg-background/80"
-          onChange={(event) => {
-            const value = event.target.value.trim();
-            const params = new URLSearchParams(searchParams.toString());
-            if (!value) params.delete("q");
-            else params.set("q", value);
-            startTransition(() => {
-              router.push(`/cars?${params.toString()}`);
-            });
-          }}
-        />
-      </div>
+      {mode === "models" ? (
+        <div className="space-y-1.5">
+          <label htmlFor="brand" className="text-xs text-muted-foreground">
+            切換品牌
+          </label>
+          <Select
+            value={brand}
+            onValueChange={(value) =>
+              pushParams((params) => {
+                if (!value || value === "all") params.delete("brand");
+                else params.set("brand", value);
+                params.delete("q");
+              })
+            }
+          >
+            <SelectTrigger id="brand" className="w-full bg-background/80">
+              <SelectValue>
+                {brand === "all" ? "返回全部品牌" : brand}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">返回全部品牌</SelectItem>
+              {brands.map((item) => (
+                <SelectItem key={item} value={item}>
+                  {item}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      ) : null}
+
+      {mode === "models" ? (
+        <div className="space-y-1.5">
+          <label htmlFor="q" className="text-xs text-muted-foreground">
+            搜尋車型
+          </label>
+          <Input
+            id="q"
+            defaultValue={q}
+            placeholder="例如 NMAX、CB400"
+            className="bg-background/80"
+            onChange={(event) => {
+              const value = event.target.value.trim();
+              pushParams((params) => {
+                if (!value) params.delete("q");
+                else params.set("q", value);
+              });
+            }}
+          />
+        </div>
+      ) : (
+        <div className="space-y-1.5">
+          <label htmlFor="q" className="text-xs text-muted-foreground">
+            直接搜尋車型
+          </label>
+          <Input
+            id="q"
+            defaultValue={q}
+            placeholder="輸入車型名稱可略過選品牌"
+            className="bg-background/80"
+            onChange={(event) => {
+              const value = event.target.value.trim();
+              pushParams((params) => {
+                if (!value) params.delete("q");
+                else params.set("q", value);
+              });
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }

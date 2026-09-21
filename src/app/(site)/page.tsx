@@ -72,7 +72,7 @@ export default async function HomePage() {
           </h2>
           <p className="mt-3 text-muted-foreground">
             目前展示 {newCount} 台新車、{usedCount}{" "}
-            台二手車，已按品牌分類。價格與配備僅供參考，實際以現場確認為準。
+            台二手車。進入目錄後會先看到品牌，點選後才顯示車型。
           </p>
         </div>
 
@@ -82,14 +82,14 @@ export default async function HomePage() {
             className="group relative overflow-hidden rounded-md border border-border/80 bg-primary px-6 py-10 text-primary-foreground transition hover:brightness-110"
           >
             <p className="text-xs tracking-[0.25em] uppercase opacity-70">
-              New Bikes
+              Step 1
             </p>
-            <p className="mt-3 font-display text-3xl">新車目錄</p>
+            <p className="mt-3 font-display text-3xl">新車品牌</p>
             <p className="mt-2 max-w-sm text-sm opacity-80">
-              瀏覽新車示範車款，實際現貨請致電或到店查詢。
+              先選 Yamaha、Honda、CFMOTO 等品牌，再進入車款。
             </p>
             <span className="mt-6 inline-block text-sm underline-offset-4 group-hover:underline">
-              進入新車 →
+              選擇品牌 →
             </span>
           </Link>
           <Link
@@ -97,16 +97,16 @@ export default async function HomePage() {
             className="group relative overflow-hidden rounded-md border border-border/80 bg-card/80 px-6 py-10 transition hover:border-signal/40"
           >
             <p className="text-xs tracking-[0.25em] text-muted-foreground uppercase">
-              Used Bikes
+              Step 1
             </p>
             <p className="mt-3 font-display text-3xl text-foreground">
-              二手車目錄
+              二手車品牌
             </p>
             <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-              二手示範資料僅供版面預覽，正式庫存之後可替換。
+              同樣先按品牌分類，再瀏覽該品牌二手車款。
             </p>
             <span className="mt-6 inline-block text-sm text-signal underline-offset-4 group-hover:underline">
-              進入二手車 →
+              選擇品牌 →
             </span>
           </Link>
         </div>
