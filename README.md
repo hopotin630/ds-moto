@@ -25,7 +25,7 @@ npm run dev
 
 Google Drive 直連因 OAuth 限制暫不可用。請從雲端硬碟下載 `Stock list.xlsx` 後上傳。
 
-可對應欄位（中英皆可）：品牌、車型、年份、價格、里程、動力、變速箱、顏色、排氣／規格、重點、說明、圖片網址。其餘欄位會忽略。
+可對應欄位（只讀這些）：`Make`、`Model`、`Manufacture YEAR`、`Colour`、`cc`。其餘欄位會忽略。匯入為新車，價格預設「請查詢」。
 
 ## 注意
 

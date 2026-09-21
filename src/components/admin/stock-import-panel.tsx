@@ -110,7 +110,13 @@ export function StockImportPanel() {
           onChange={(event) => void onFileChange(event.target.files?.[0])}
         />
         <p className="text-xs text-muted-foreground">
-          可辨識欄位：品牌、車型、年份、價格、里程、動力、變速箱、顏色、排氣／規格、重點、說明、圖片網址
+          只讀取這些欄位：
+          <code className="mx-1">Make</code>
+          <code className="mx-1">Model</code>
+          <code className="mx-1">Manufacture YEAR</code>
+          <code className="mx-1">Colour</code>
+          <code className="mx-1">cc</code>
+          （其餘欄位忽略；匯入為新車，價格預設「請查詢」）
         </p>
         {loading ? <p className="text-sm text-muted-foreground">讀取中…</p> : null}
       </div>
@@ -162,10 +168,11 @@ export function StockImportPanel() {
               <thead className="bg-muted/60">
                 <tr>
                   <th className="px-3 py-2">列</th>
-                  <th className="px-3 py-2">品牌</th>
-                  <th className="px-3 py-2">車型</th>
-                  <th className="px-3 py-2">年份</th>
-                  <th className="px-3 py-2">價格</th>
+                  <th className="px-3 py-2">Make</th>
+                  <th className="px-3 py-2">Model</th>
+                  <th className="px-3 py-2">Year</th>
+                  <th className="px-3 py-2">Colour</th>
+                  <th className="px-3 py-2">cc</th>
                   <th className="px-3 py-2">狀態</th>
                 </tr>
               </thead>
@@ -176,9 +183,8 @@ export function StockImportPanel() {
                     <td className="px-3 py-2">{item.brand || "—"}</td>
                     <td className="px-3 py-2">{item.model || "—"}</td>
                     <td className="px-3 py-2">{item.year}</td>
-                    <td className="px-3 py-2">
-                      {item.price > 0 ? item.price.toLocaleString("zh-HK") : "請查詢"}
-                    </td>
+                    <td className="px-3 py-2">{item.color || "—"}</td>
+                    <td className="px-3 py-2">{item.displacement || "—"}</td>
                     <td className="px-3 py-2">
                       {item.skipped ? (
                         <span className="text-destructive">{item.skipped}</span>
