@@ -9,6 +9,7 @@ const links = [
   { href: "/admin", label: "總覽" },
   { href: "/admin/cars", label: "車款管理" },
   { href: "/admin/cars/new", label: "新增車款" },
+  { href: "/admin/import", label: "匯入庫存表" },
   { href: "/admin/company", label: "公司資料" },
 ];
 

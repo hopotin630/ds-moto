@@ -12,7 +12,11 @@ export default async function AdminNewCarPage() {
       <div>
         <h1 className="font-display text-3xl">新增車款</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          可上傳照片，或貼上圖片網址。
+          可上傳照片，或貼上圖片網址。若有 Stock list.xlsx，也可到{" "}
+          <a href="/admin/import" className="text-signal underline">
+            匯入庫存表
+          </a>{" "}
+          一次匯入多台新車。
         </p>
       </div>
       <CarForm mode="create" />

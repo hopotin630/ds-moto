@@ -15,14 +15,17 @@ npm run dev
 
 ## 後台功能
 
-- 登入保護
+- 登入保護（預設密碼 `dsmoto`）
 - 新增／編輯／刪除車款
 - 上傳車款照片（存到 `public/uploads/`）
-- 編輯公司電話、地址、營業時間
+- 編輯公司電話、地址、營業時間、WhatsApp
+- **匯入 Stock list.xlsx**（`/admin/import`）：只讀取相關欄位，匯入為新車
 
-資料檔：
-- `content/company.json`
-- `content/cars.json`
+### 庫存表匯入說明
+
+Google Drive 直連因 OAuth 限制暫不可用。請從雲端硬碟下載 `Stock list.xlsx` 後上傳。
+
+可對應欄位（中英皆可）：品牌、車型、年份、價格、里程、動力、變速箱、顏色、排氣／規格、重點、說明、圖片網址。其餘欄位會忽略。
 
 ## 注意
 

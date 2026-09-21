@@ -57,6 +57,12 @@ export default async function AdminDashboardPage() {
           新增車款
         </Link>
         <Link
+          href="/admin/import"
+          className={cn(buttonVariants({ variant: "outline" }))}
+        >
+          匯入 Stock list.xlsx
+        </Link>
+        <Link
           href="/admin/cars"
           className={cn(buttonVariants({ variant: "outline" }))}
         >
