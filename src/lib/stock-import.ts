@@ -8,6 +8,7 @@ export type StockImportRow = {
   year: number;
   color: string;
   displacement: string;
+  stockCondition?: string;
   skipped?: string;
 };
 
@@ -67,6 +68,19 @@ const FIELD_ALIASES: Record<string, string[]> = {
     "engine cc",
     "engine capacity",
   ],
+  condition: [
+    "used/new",
+    "used new",
+    "new/used",
+    "new used",
+    "used or new",
+    "new or used",
+    "condition",
+    "stock condition",
+    "vehicle condition",
+    "車況",
+    "新舊",
+  ],
 };
 
 type ImportField = keyof typeof FIELD_ALIASES;
@@ -111,10 +125,21 @@ function findFieldForHeader(rawHeader: string): ImportField | null {
       }
 
       // Avoid mapping "manufacture year" style headers to brand.
-      if (field === "brand" && /year|年份|yom|yr/.test(normalized)) {
+      if (field === "brand" && /year|年份|yom|yr|used|new/.test(normalized)) {
         continue;
       }
-      if (field === "year" && /make|brand|model|colour|color|顏色/.test(normalized) && !/year|年份|yom|yr|manuf|mfg/.test(normalized)) {
+      if (
+        field === "year" &&
+        /make|brand|model|colour|color|顏色|used|condition|車況/.test(normalized) &&
+        !/year|年份|yom|yr|manuf|mfg/.test(normalized)
+      ) {
+        continue;
+      }
+      if (
+        field === "condition" &&
+        /year|年份|make|model|colour|color|cc|排氣/.test(normalized) &&
+        !/used|new|condition|車況|新舊/.test(normalized)
+      ) {
         continue;
       }
 
@@ -205,10 +230,6 @@ export function cellToYear(
   }
 
   return 0;
-}
-
-function parseYear(value: string): number {
-  return cellToYear(value, { allowSerial: true });
 }
 
 function formatCc(value: string): string {
@@ -313,6 +334,16 @@ function normalizeColor(value: string): string {
   return trimmed;
 }
 
+/** Only "new" rows are imported for now. */
+export function isNewStockCondition(value: unknown): boolean {
+  const raw = String(value ?? "").trim().toLowerCase();
+  if (!raw) return false;
+  if (raw === "new" || raw === "n" || raw === "新" || raw === "新車") return true;
+  // e.g. "NEW ", "New stock" — but not "USED/NEW" as a cell value
+  if (/^new\b/.test(raw) && !/\bused\b/.test(raw)) return true;
+  return false;
+}
+
 export function buildHeaderMap(headers: string[]): {
   fieldToHeader: Partial<Record<ImportField, string>>;
   matched: string[];
@@ -363,6 +394,7 @@ export function extractTableFromAoA(aoa: unknown[][]): {
     if (unique.has("brand") || unique.has("year") || unique.has("color")) {
       score += 1;
     }
+    if (unique.has("condition")) score += 2;
     // Bonus if next row looks like sub-headers completing "YEAR"
     const next = (aoa[i + 1] ?? []).map((cell) => String(cell ?? "").trim());
     if (next.some((cell) => /^(year|年份|yom|yr)$/i.test(cell))) {
@@ -542,6 +574,9 @@ export function mapSheetRows(
   yearColumn?: string;
   yearDiscovered?: boolean;
   yearSamples?: string[];
+  conditionColumn?: string;
+  newCount?: number;
+  usedSkippedCount?: number;
 } {
   const { fieldToHeader, matched, unmatched } = buildHeaderMap(headers);
   const yearResolved = resolveYearHeader(rows, headers, fieldToHeader);
@@ -552,10 +587,14 @@ export function mapSheetRows(
     }
   }
 
+  const conditionHeader = fieldToHeader.condition;
   const items: StockImportRow[] = [];
   const dataStart = options?.headerRowNumber ?? 1;
+  let newCount = 0;
+  let usedSkippedCount = 0;
 
   rows.forEach((row, index) => {
+    const rowNumber = dataStart + index + 1;
     let brand = normalizeBrandName(pickField(row, fieldToHeader, "brand"));
     const model = pickField(row, fieldToHeader, "model");
     let year = cellToYear(pickRawField(row, fieldToHeader, "year"), {
@@ -563,32 +602,67 @@ export function mapSheetRows(
     });
     let color = normalizeColor(pickField(row, fieldToHeader, "color"));
     let displacement = formatCc(pickField(row, fieldToHeader, "displacement"));
+    const stockCondition = conditionHeader
+      ? String(pickRawField(row, fieldToHeader, "condition") ?? "").trim()
+      : "";
 
     // Stock list often leaves Make / Year / cc blank — infer from Model.
     if (!brand && model) brand = inferBrandFromModel(model);
     if (!displacement && model) displacement = inferCcFromModel(model);
     if (!year || year < 1980 || year > 2100) year = 0;
 
+    if (!conditionHeader) {
+      items.push({
+        rowNumber,
+        brand: brand || "未知品牌",
+        model: model || "未知車型",
+        year,
+        color,
+        displacement,
+        stockCondition: "",
+        skipped: "缺少 USED/NEW 欄（暫只匯入 new）",
+      });
+      return;
+    }
+
+    if (!isNewStockCondition(stockCondition)) {
+      usedSkippedCount += 1;
+      items.push({
+        rowNumber,
+        brand: brand || "未知品牌",
+        model: model || "未知車型",
+        year,
+        color,
+        displacement,
+        stockCondition: stockCondition || "空白",
+        skipped: `USED/NEW=${stockCondition || "空白"}（暫只匯入 new）`,
+      });
+      return;
+    }
+
     if (!brand && !model) {
       items.push({
-        rowNumber: dataStart + index + 1,
+        rowNumber,
         brand: "",
         model: "",
         year: 0,
         color: "",
         displacement: "",
+        stockCondition,
         skipped: "缺少 Make / Model",
       });
       return;
     }
 
+    newCount += 1;
     items.push({
-      rowNumber: dataStart + index + 1,
+      rowNumber,
       brand: brand || "未知品牌",
       model: model || "未知車型",
       year,
       color,
       displacement,
+      stockCondition: stockCondition || "new",
     });
   });
 
@@ -599,6 +673,9 @@ export function mapSheetRows(
     yearColumn: yearResolved.header,
     yearDiscovered: yearResolved.discovered,
     yearSamples: yearResolved.samples,
+    conditionColumn: conditionHeader,
+    newCount,
+    usedSkippedCount,
   };
 }
 

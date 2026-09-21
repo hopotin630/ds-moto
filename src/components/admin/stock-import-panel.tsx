@@ -16,6 +16,9 @@ type PreviewResponse = {
   yearColumn?: string | null;
   yearDiscovered?: boolean;
   yearSamples?: string[];
+  conditionColumn?: string | null;
+  newCount?: number;
+  usedSkippedCount?: number;
   matchedColumns: string[];
   unmatchedColumns: string[];
   items: StockImportRow[];
@@ -117,15 +120,16 @@ export function StockImportPanel() {
         />
         <p className="text-xs text-muted-foreground">
           只讀取這些欄位：
+          <code className="mx-1">USED/NEW</code>
           <code className="mx-1">Make</code>
           <code className="mx-1">Model</code>
           <code className="mx-1">Manufacture YEAR</code>
           <code className="mx-1">Colour</code>
           <code className="mx-1">cc</code>
-          （其餘欄位忽略；匯入為新車，價格預設「請查詢」）
+          （目前<strong>只匯入 USED/NEW = new</strong>；used 列會略過）
         </p>
         <p className="text-xs text-muted-foreground">
-          若 Make／cc 空白，會依車型自動推斷。年份會讀取數字或日期格式；若對應欄空白，會自動找其他含年份的欄。仍沒有則顯示「—」。
+          若 Make／cc 空白，會依車型自動推斷。年份會讀取數字或日期；缺年份顯示「—」。
         </p>
         {loading ? <p className="text-sm text-muted-foreground">讀取中…</p> : null}
       </div>
@@ -142,6 +146,13 @@ export function StockImportPanel() {
             <p className="mt-1">
               共 {preview.totalRows} 列　可匯入 {preview.validCount}　略過{" "}
               {preview.skippedCount}
+              {typeof preview.newCount === "number"
+                ? `　new ${preview.newCount}`
+                : ""}
+              {typeof preview.usedSkippedCount === "number" &&
+              preview.usedSkippedCount > 0
+                ? `　非 new 略過 ${preview.usedSkippedCount}`
+                : ""}
               {typeof preview.yearCount === "number"
                 ? `　有年份 ${preview.yearCount}`
                 : ""}
@@ -151,6 +162,15 @@ export function StockImportPanel() {
                 偵測到表頭：{preview.detectedHeaders.join(" | ")}
               </p>
             ) : null}
+            {preview.conditionColumn ? (
+              <p className="mt-1 text-muted-foreground">
+                USED/NEW 欄：{preview.conditionColumn}（只匯入 new）
+              </p>
+            ) : (
+              <p className="mt-1 text-amber-800">
+                找不到 USED/NEW 欄，已全部略過。請確認表頭名稱為 USED/NEW。
+              </p>
+            )}
             {preview.yearColumn ? (
               <p className="mt-1 text-muted-foreground">
                 年份欄：{preview.yearColumn}
@@ -201,6 +221,7 @@ export function StockImportPanel() {
               <thead className="bg-muted/60">
                 <tr>
                   <th className="px-3 py-2">列</th>
+                  <th className="px-3 py-2">USED/NEW</th>
                   <th className="px-3 py-2">Make</th>
                   <th className="px-3 py-2">Model</th>
                   <th className="px-3 py-2">Year</th>
@@ -213,6 +234,9 @@ export function StockImportPanel() {
                 {preview.items.slice(0, 30).map((item) => (
                   <tr key={`${item.rowNumber}-${item.model}`} className="border-t">
                     <td className="px-3 py-2">{item.rowNumber}</td>
+                    <td className="px-3 py-2">
+                      {item.stockCondition || "—"}
+                    </td>
                     <td className="px-3 py-2">{item.brand || "—"}</td>
                     <td className="px-3 py-2">{item.model || "—"}</td>
                     <td className="px-3 py-2">
