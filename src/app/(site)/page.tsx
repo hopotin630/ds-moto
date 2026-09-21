@@ -3,11 +3,13 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { CarCard } from "@/components/car-card";
 import { buttonVariants } from "@/components/ui/button";
-import { cars } from "@/data/cars";
-import { company } from "@/data/company";
+import { getCars, getCompany } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [cars, company] = await Promise.all([getCars(), getCompany()]);
   const featured = cars.slice(0, 3);
   const newCount = cars.filter((car) => car.condition === "new").length;
   const usedCount = cars.filter((car) => car.condition === "used").length;

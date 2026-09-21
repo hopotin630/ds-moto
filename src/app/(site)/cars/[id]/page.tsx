@@ -5,20 +5,18 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import {
-  cars,
-  formatMileage,
-  formatPrice,
-  getCarById,
-} from "@/data/cars";
-import { company } from "@/data/company";
+import { getCarById, getCars, getCompany } from "@/lib/content";
+import { formatMileage, formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 type CarDetailPageProps = {
   params: Promise<{ id: string }>;
 };
 
 export async function generateStaticParams() {
+  const cars = await getCars();
   return cars.map((car) => ({ id: car.id }));
 }
 
@@ -26,7 +24,7 @@ export async function generateMetadata({
   params,
 }: CarDetailPageProps): Promise<Metadata> {
   const { id } = await params;
-  const car = getCarById(id);
+  const car = await getCarById(id);
   if (!car) return { title: "找不到車款" };
   return {
     title: `${car.brand} ${car.model}`,
@@ -36,7 +34,7 @@ export async function generateMetadata({
 
 export default async function CarDetailPage({ params }: CarDetailPageProps) {
   const { id } = await params;
-  const car = getCarById(id);
+  const [car, company] = await Promise.all([getCarById(id), getCompany()]);
   if (!car) notFound();
 
   const specs = [
@@ -75,6 +73,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 65vw"
+              unoptimized={car.image.startsWith("/uploads/")}
             />
           </div>
 

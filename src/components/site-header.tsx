@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
-import { company } from "@/data/company";
 import { buttonVariants } from "@/components/ui/button";
+import { getCompany } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -11,7 +11,9 @@ const links = [
   { href: "/contact", label: "聯絡我們" },
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const company = await getCompany();
+
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-asphalt/95 text-white backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">

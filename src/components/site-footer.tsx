@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
-import { company } from "@/data/company";
+import { getCompany } from "@/lib/content";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const company = await getCompany();
+
   return (
     <footer className="mt-auto border-t border-border/70 bg-asphalt text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">

@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import { buttonVariants } from "@/components/ui/button";
-import { company } from "@/data/company";
+import { getCompany } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "聯絡我們",
-  description: `聯絡${company.name}：電話、地址與來店資訊。`,
-};
+export const dynamic = "force-dynamic";
 
-export default function ContactPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const company = await getCompany();
+  return {
+    title: "聯絡我們",
+    description: `聯絡${company.name}：電話、地址與來店資訊。`,
+  };
+}
+
+export default async function ContactPage() {
+  const company = await getCompany();
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="max-w-2xl">

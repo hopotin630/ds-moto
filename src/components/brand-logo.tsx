@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { company } from "@/data/company";
 import { cn } from "@/lib/utils";
 
 /** Intrinsic logo pixel size — keep display locked to this ratio. */
@@ -8,7 +7,6 @@ export const LOGO_HEIGHT = 749;
 export const LOGO_ASPECT = LOGO_WIDTH / LOGO_HEIGHT;
 
 type BrandLogoProps = {
-  /** Display height in pixels */
   height?: number;
   className?: string;
   priority?: boolean;
@@ -28,7 +26,7 @@ export function BrandLogo({
     >
       <Image
         src="/brand/ds-moto-logo.png"
-        alt={`${company.name} logo`}
+        alt="D'S MOTO logo"
         fill
         priority={priority}
         sizes={`${width}px`}

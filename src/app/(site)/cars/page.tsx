@@ -2,11 +2,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CarCard } from "@/components/car-card";
 import { CarFilters } from "@/components/car-filters";
-import {
-  cars,
-  getBrands,
-  type CarCondition,
-} from "@/data/cars";
+import { getBrands, getCars } from "@/lib/content";
+import type { CarCondition } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "車款目錄",
@@ -30,6 +29,11 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
   const condition = isCondition(params.condition) ? params.condition : undefined;
   const brand = params.brand?.trim();
   const q = params.q?.trim().toLowerCase();
+
+  const [cars, brands] = await Promise.all([
+    getCars(),
+    getBrands(condition),
+  ]);
 
   const filtered = cars.filter((car) => {
     if (condition && car.condition !== condition) return false;
@@ -67,7 +71,7 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
             <div className="h-28 animate-pulse rounded-md border border-border/80 bg-card/50" />
           }
         >
-          <CarFilters brands={getBrands(condition)} />
+          <CarFilters brands={brands} />
         </Suspense>
       </div>
 
