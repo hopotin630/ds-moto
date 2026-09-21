@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { company } from "@/data/company";
 
@@ -6,10 +7,13 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-border/70 bg-asphalt text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <p className="font-display text-2xl">{company.name}</p>
-          <p className="mt-1 text-xs tracking-[0.24em] text-white/50 uppercase">
-            Motorcycle Catalog
-          </p>
+          <Image
+            src="/brand/ds-moto-logo.png"
+            alt={`${company.name} logo`}
+            width={140}
+            height={75}
+            className="h-12 w-auto"
+          />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
             {company.tagline}
           </p>

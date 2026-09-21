@@ -26,10 +26,18 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-asphalt via-transparent to-asphalt/40" />
 
         <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
-          <p className="animate-rise font-display text-5xl tracking-wide sm:text-6xl md:text-7xl">
+          <Image
+            src="/brand/ds-moto-logo.png"
+            alt={`${company.name} logo`}
+            width={280}
+            height={150}
+            priority
+            className="animate-rise h-16 w-auto sm:h-24 md:h-28"
+          />
+          <p className="animate-rise mt-4 font-display text-3xl tracking-wide text-white/90 sm:text-4xl">
             {company.name}
           </p>
-          <h1 className="animate-rise-delay mt-5 max-w-xl text-balance text-xl font-medium text-white/90 sm:text-2xl">
+          <h1 className="animate-rise-delay mt-4 max-w-xl text-balance text-xl font-medium text-white/90 sm:text-2xl">
             {company.tagline}
           </h1>
           <p className="animate-rise-delay mt-3 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
