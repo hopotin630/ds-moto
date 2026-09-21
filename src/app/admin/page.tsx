@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { getCars, getCompany } from "@/lib/content";
+import { getTodos } from "@/lib/todos";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -12,9 +13,14 @@ export default async function AdminDashboardPage() {
     redirect("/admin/login");
   }
 
-  const [cars, company] = await Promise.all([getCars(), getCompany()]);
+  const [cars, company, todos] = await Promise.all([
+    getCars(),
+    getCompany(),
+    getTodos(),
+  ]);
   const newCount = cars.filter((car) => car.condition === "new").length;
   const usedCount = cars.filter((car) => car.condition === "used").length;
+  const openTodos = todos.filter((item) => !item.done).length;
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-10">
@@ -25,7 +31,7 @@ export default async function AdminDashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-md border bg-card p-5">
           <p className="text-sm text-muted-foreground">全部車款</p>
           <p className="mt-2 font-display text-3xl">{cars.length}</p>
@@ -38,6 +44,13 @@ export default async function AdminDashboardPage() {
           <p className="text-sm text-muted-foreground">二手車</p>
           <p className="mt-2 font-display text-3xl">{usedCount}</p>
         </div>
+        <Link
+          href="/admin/todos"
+          className="rounded-md border bg-card p-5 transition hover:border-signal/40"
+        >
+          <p className="text-sm text-muted-foreground">未完成 To-do</p>
+          <p className="mt-2 font-display text-3xl text-signal">{openTodos}</p>
+        </Link>
       </div>
 
       <div className="rounded-md border bg-card p-5">
@@ -48,11 +61,17 @@ export default async function AdminDashboardPage() {
 
       <div className="flex flex-wrap gap-3">
         <Link
-          href="/admin/cars/new"
+          href="/admin/todos"
           className={cn(
             buttonVariants(),
             "bg-signal text-signal-foreground hover:bg-signal/90",
           )}
+        >
+          開啟 To-do List
+        </Link>
+        <Link
+          href="/admin/cars/new"
+          className={cn(buttonVariants({ variant: "outline" }))}
         >
           新增車款
         </Link>
