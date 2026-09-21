@@ -68,11 +68,11 @@ export default async function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl text-foreground sm:text-4xl">
-            依需求瀏覽目錄
+            先選品牌，再看車款
           </h2>
           <p className="mt-3 text-muted-foreground">
             目前展示 {newCount} 台新車、{usedCount}{" "}
-            台二手車。價格與配備僅供參考，實際以現場確認為準。
+            台二手車，已按品牌分類。價格與配備僅供參考，實際以現場確認為準。
           </p>
         </div>
 

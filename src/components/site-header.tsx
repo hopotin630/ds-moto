@@ -1,20 +1,23 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { buttonVariants } from "@/components/ui/button";
-import { getCompany } from "@/lib/content";
+import { getBrands, getCompany } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const links = [
-  { href: "/cars?condition=new", label: "新車" },
-  { href: "/cars?condition=used", label: "二手車" },
-  { href: "/cars?brand=CFMOTO", label: "CFMOTO" },
-  { href: "/cars?brand=ZXMOTO", label: "ZXMOTO" },
-  { href: "/cars", label: "全部車款" },
-  { href: "/contact", label: "聯絡我們" },
-];
-
 export async function SiteHeader() {
-  const company = await getCompany();
+  const [company, brands] = await Promise.all([getCompany(), getBrands("new")]);
+  const brandLinks = brands.slice(0, 6).map((brand) => ({
+    href: `/cars?condition=new&brand=${encodeURIComponent(brand)}`,
+    label: brand,
+  }));
+
+  const links = [
+    { href: "/cars?condition=new", label: "新車" },
+    { href: "/cars?condition=used", label: "二手車" },
+    ...brandLinks,
+    { href: "/cars", label: "全部品牌" },
+    { href: "/contact", label: "聯絡我們" },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-asphalt/95 text-white backdrop-blur-md">
@@ -31,7 +34,10 @@ export async function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:gap-6 lg:flex" aria-label="主要選單">
+        <nav
+          className="hidden items-center gap-4 xl:gap-5 lg:flex"
+          aria-label="主要選單"
+        >
           {links.map((link) => (
             <Link
               key={link.href}

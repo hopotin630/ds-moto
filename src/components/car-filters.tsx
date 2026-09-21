@@ -43,34 +43,17 @@ export function CarFilters({ brands }: CarFiltersProps) {
       }`}
     >
       <div className="space-y-1.5">
-        <label htmlFor="condition" className="text-xs text-muted-foreground">
-          車況
-        </label>
-        <Select
-          value={condition}
-          onValueChange={(value) => update("condition", value ?? "all")}
-        >
-          <SelectTrigger id="condition" className="w-full bg-background/80">
-            <SelectValue placeholder="全部" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">全部</SelectItem>
-            <SelectItem value="new">新車</SelectItem>
-            <SelectItem value="used">二手車</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-1.5">
         <label htmlFor="brand" className="text-xs text-muted-foreground">
-          品牌
+          品牌（優先）
         </label>
         <Select
           value={brand}
           onValueChange={(value) => update("brand", value ?? "all")}
         >
           <SelectTrigger id="brand" className="w-full bg-background/80">
-            <SelectValue placeholder="全部品牌" />
+            <SelectValue>
+              {brand === "all" ? "全部品牌" : brand}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">全部品牌</SelectItem>
@@ -84,13 +67,38 @@ export function CarFilters({ brands }: CarFiltersProps) {
       </div>
 
       <div className="space-y-1.5">
+        <label htmlFor="condition" className="text-xs text-muted-foreground">
+          車況
+        </label>
+        <Select
+          value={condition}
+          onValueChange={(value) => update("condition", value ?? "all")}
+        >
+          <SelectTrigger id="condition" className="w-full bg-background/80">
+            <SelectValue>
+              {condition === "new"
+                ? "新車"
+                : condition === "used"
+                  ? "二手車"
+                  : "全部"}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">全部</SelectItem>
+            <SelectItem value="new">新車</SelectItem>
+            <SelectItem value="used">二手車</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="space-y-1.5">
         <label htmlFor="q" className="text-xs text-muted-foreground">
           搜尋車款
         </label>
         <Input
           id="q"
           defaultValue={q}
-          placeholder="例如 Camry、CR-V"
+          placeholder="例如 NMAX、CB400"
           className="bg-background/80"
           onChange={(event) => {
             const value = event.target.value.trim();
