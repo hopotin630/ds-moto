@@ -15,8 +15,8 @@ export default function HomePage() {
     <>
       <section className="relative min-h-[88vh] overflow-hidden bg-asphalt text-white">
         <Image
-          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=80"
-          alt="展間氣氛中的汽車車頭特寫"
+          src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=80"
+          alt="電單車展間氣氛"
           fill
           priority
           className="animate-kenburns object-cover"
@@ -64,7 +64,7 @@ export default function HomePage() {
             依需求瀏覽目錄
           </h2>
           <p className="mt-3 text-muted-foreground">
-            目前展示 {newCount} 台新車、{usedCount}{" "}
+            目前示範展示 {newCount} 台新車、{usedCount}{" "}
             台二手車。價格與配備僅供參考，實際以現場確認為準。
           </p>
         </div>
@@ -75,11 +75,11 @@ export default function HomePage() {
             className="group relative overflow-hidden rounded-md border border-border/80 bg-primary px-6 py-10 text-primary-foreground transition hover:brightness-110"
           >
             <p className="text-xs tracking-[0.25em] uppercase opacity-70">
-              New Cars
+              New Bikes
             </p>
             <p className="mt-3 font-display text-3xl">新車目錄</p>
             <p className="mt-2 max-w-sm text-sm opacity-80">
-              未領牌現車與熱門車款，適合想一步到位的買家。
+              瀏覽新車示範車款，實際現貨請致電或到店查詢。
             </p>
             <span className="mt-6 inline-block text-sm underline-offset-4 group-hover:underline">
               進入新車 →
@@ -90,13 +90,13 @@ export default function HomePage() {
             className="group relative overflow-hidden rounded-md border border-border/80 bg-card/80 px-6 py-10 transition hover:border-signal/40"
           >
             <p className="text-xs tracking-[0.25em] text-muted-foreground uppercase">
-              Used Cars
+              Used Bikes
             </p>
             <p className="mt-3 font-display text-3xl text-foreground">
               二手車目錄
             </p>
             <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-              嚴選里程與車況清楚的中古車，歡迎預約實車查看。
+              二手示範資料僅供版面預覽，正式庫存之後可替換。
             </p>
             <span className="mt-6 inline-block text-sm text-signal underline-offset-4 group-hover:underline">
               進入二手車 →

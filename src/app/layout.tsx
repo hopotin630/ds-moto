@@ -19,7 +19,7 @@ const notoSerif = Noto_Serif_TC({
 
 export const metadata: Metadata = {
   title: {
-    default: `${company.name}｜新車與二手車目錄`,
+    default: `${company.name}｜電單車新車與二手車目錄`,
     template: `%s｜${company.name}`,
   },
   description: company.tagline,

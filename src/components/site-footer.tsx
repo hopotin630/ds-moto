@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-2xl">{company.name}</p>
           <p className="mt-1 text-xs tracking-[0.24em] text-white/50 uppercase">
-            {company.englishName}
+            Motorcycle Catalog
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
             {company.tagline}
@@ -37,11 +37,6 @@ export function SiteFooter() {
             <li>
               <a className="hover:text-white" href={company.phoneHref}>
                 {company.phone}
-              </a>
-            </li>
-            <li>
-              <a className="hover:text-white" href={company.emailHref}>
-                {company.email}
               </a>
             </li>
             <li>

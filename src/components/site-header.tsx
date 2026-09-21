@@ -19,7 +19,7 @@ export function SiteHeader() {
             {company.name}
           </span>
           <span className="truncate text-[10px] tracking-[0.28em] text-white/55 uppercase transition group-hover:text-white/80">
-            {company.englishName}
+            電單車目錄
           </span>
         </Link>
 

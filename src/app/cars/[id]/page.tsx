@@ -144,13 +144,15 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
               撥打 {company.phone}
             </a>
             <a
-              href={company.emailHref}
+              href={company.mapUrl}
+              target="_blank"
+              rel="noreferrer"
               className={cn(
                 buttonVariants({ variant: "outline" }),
                 "w-full border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white",
               )}
             >
-              寄信詢問此車
+              開啟地圖導航
             </a>
             <Link
               href="/contact"

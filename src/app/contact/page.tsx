@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "聯絡我們",
-  description: `聯絡${company.name}：電話、地址、營業時間與來店資訊。`,
+  description: `聯絡${company.name}：電話、地址與來店資訊。`,
 };
 
 export default function ContactPage() {
@@ -31,22 +31,6 @@ export default function ContactPage() {
             </a>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Email</p>
-            <a
-              href={company.emailHref}
-              className="mt-1 block text-lg hover:underline"
-            >
-              {company.email}
-            </a>
-          </div>
-          <div>
-            <p className="text-sm text-muted-foreground">LINE</p>
-            <p className="mt-1 text-lg">{company.lineId}</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              實際上線後可替換成貴公司官方 LINE 連結。
-            </p>
-          </div>
-          <div>
             <p className="text-sm text-muted-foreground">地址</p>
             <a
               href={company.mapUrl}
@@ -55,6 +39,17 @@ export default function ContactPage() {
               className="mt-1 block text-lg hover:underline"
             >
               {company.address}
+            </a>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground">Google 地圖</p>
+            <a
+              href={company.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 block text-sm text-signal hover:underline"
+            >
+              開啟地圖導航
             </a>
           </div>
           <div className="flex flex-wrap gap-3 pt-2">
@@ -92,8 +87,15 @@ export default function ContactPage() {
             ))}
           </ul>
           <p className="mt-8 text-sm leading-relaxed text-white/60">
-            賞車建議事先來電預約，我們可為您預留時間並準備相關車況說明。本網站為目錄用途，不提供線上結帳或下單。
+            賞車建議事先來電預約。本網站為目錄用途，不提供線上結帳或下單。
           </p>
+          {company.notes.length > 0 && (
+            <ul className="mt-4 space-y-2 text-xs text-white/45">
+              {company.notes.map((note) => (
+                <li key={note}>· {note}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>

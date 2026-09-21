@@ -10,7 +10,7 @@ import {
 
 export const metadata: Metadata = {
   title: "車款目錄",
-  description: "瀏覽立行車業新車與二手車展示目錄。",
+  description: "瀏覽 D'S MOTO 電單車新車與二手車展示目錄。",
 };
 
 type CarsPageProps = {
