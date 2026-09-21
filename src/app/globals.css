@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-sans);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-asphalt: var(--asphalt);
+  --color-mist: var(--mist);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #e9eef2;
+  --foreground: #14202b;
+  --card: #f4f7f9;
+  --card-foreground: #14202b;
+  --popover: #f7fafb;
+  --popover-foreground: #14202b;
+  --primary: #163a3a;
+  --primary-foreground: #f3f7f6;
+  --secondary: #d7e1e6;
+  --secondary-foreground: #1a2a34;
+  --muted: #dce5ea;
+  --muted-foreground: #5a6b76;
+  --accent: #cfe0dc;
+  --accent-foreground: #123330;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #c5d0d7;
+  --input: #c5d0d7;
+  --ring: #1f6f66;
+  --signal: #1f6f66;
+  --signal-foreground: #f4fffc;
+  --asphalt: #101820;
+  --mist: #d5e0e6;
+  --chart-1: #1f6f66;
+  --chart-2: #3d5563;
+  --chart-3: #8aa3ae;
+  --chart-4: #c4a35a;
+  --chart-5: #14202b;
+  --radius: 0.4rem;
+  --sidebar: #f4f7f9;
+  --sidebar-foreground: #14202b;
+  --sidebar-primary: #163a3a;
+  --sidebar-primary-foreground: #f3f7f6;
+  --sidebar-accent: #d7e1e6;
+  --sidebar-accent-foreground: #1a2a34;
+  --sidebar-border: #c5d0d7;
+  --sidebar-ring: #1f6f66;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 10% -10%, #cfe3df 0%, transparent 55%),
+      radial-gradient(ellipse 90% 60% at 100% 0%, #c5d4de 0%, transparent 50%),
+      linear-gradient(180deg, #eef3f6 0%, #e4ebf0 100%);
+    background-attachment: fixed;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), var(--font-heading), serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animate-rise {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-rise-delay {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+  .animate-rise-delay-2 {
+    animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  }
+  .animate-kenburns {
+    animation: kenburns 18s ease-out both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-delay,
+  .animate-rise-delay-2,
+  .animate-kenburns {
+    animation: none;
+  }
+}

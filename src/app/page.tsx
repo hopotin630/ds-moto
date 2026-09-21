@@ -1,0 +1,163 @@
+import Image from "next/image";
+import Link from "next/link";
+import { CarCard } from "@/components/car-card";
+import { buttonVariants } from "@/components/ui/button";
+import { cars } from "@/data/cars";
+import { company } from "@/data/company";
+import { cn } from "@/lib/utils";
+
+export default function HomePage() {
+  const featured = cars.slice(0, 3);
+  const newCount = cars.filter((car) => car.condition === "new").length;
+  const usedCount = cars.filter((car) => car.condition === "used").length;
+
+  return (
+    <>
+      <section className="relative min-h-[88vh] overflow-hidden bg-asphalt text-white">
+        <Image
+          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=80"
+          alt="展間氣氛中的汽車車頭特寫"
+          fill
+          priority
+          className="animate-kenburns object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-asphalt via-asphalt/78 to-asphalt/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-asphalt via-transparent to-asphalt/40" />
+
+        <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
+          <p className="animate-rise font-display text-5xl tracking-wide sm:text-6xl md:text-7xl">
+            {company.name}
+          </p>
+          <h1 className="animate-rise-delay mt-5 max-w-xl text-balance text-xl font-medium text-white/90 sm:text-2xl">
+            {company.tagline}
+          </h1>
+          <p className="animate-rise-delay mt-3 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
+            純目錄展示，不含線上購買。歡迎電話或來店諮詢車況與賞車時間。
+          </p>
+          <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/cars?condition=new"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "bg-signal text-signal-foreground hover:bg-signal/90",
+              )}
+            >
+              看新車
+            </Link>
+            <Link
+              href="/cars?condition=used"
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                "border-white/35 bg-white/5 text-white hover:bg-white/15 hover:text-white",
+              )}
+            >
+              看二手車
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-3xl text-foreground sm:text-4xl">
+            依需求瀏覽目錄
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            目前展示 {newCount} 台新車、{usedCount}{" "}
+            台二手車。價格與配備僅供參考，實際以現場確認為準。
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <Link
+            href="/cars?condition=new"
+            className="group relative overflow-hidden rounded-md border border-border/80 bg-primary px-6 py-10 text-primary-foreground transition hover:brightness-110"
+          >
+            <p className="text-xs tracking-[0.25em] uppercase opacity-70">
+              New Cars
+            </p>
+            <p className="mt-3 font-display text-3xl">新車目錄</p>
+            <p className="mt-2 max-w-sm text-sm opacity-80">
+              未領牌現車與熱門車款，適合想一步到位的買家。
+            </p>
+            <span className="mt-6 inline-block text-sm underline-offset-4 group-hover:underline">
+              進入新車 →
+            </span>
+          </Link>
+          <Link
+            href="/cars?condition=used"
+            className="group relative overflow-hidden rounded-md border border-border/80 bg-card/80 px-6 py-10 transition hover:border-signal/40"
+          >
+            <p className="text-xs tracking-[0.25em] text-muted-foreground uppercase">
+              Used Cars
+            </p>
+            <p className="mt-3 font-display text-3xl text-foreground">
+              二手車目錄
+            </p>
+            <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+              嚴選里程與車況清楚的中古車，歡迎預約實車查看。
+            </p>
+            <span className="mt-6 inline-block text-sm text-signal underline-offset-4 group-hover:underline">
+              進入二手車 →
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="border-y border-border/60 bg-card/40">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl">精選展示</h2>
+              <p className="mt-2 text-muted-foreground">
+                先看好幾台，再來電或來店細問。
+              </p>
+            </div>
+            <Link
+              href="/cars"
+              className={cn(buttonVariants({ variant: "outline" }))}
+            >
+              查看全部車款
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((car) => (
+              <CarCard key={car.id} car={car} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl">來店前先認識我們</h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+              {company.about}
+            </p>
+          </div>
+          <div className="rounded-md border border-border/80 bg-asphalt p-6 text-white">
+            <p className="text-sm text-white/60">電話諮詢</p>
+            <a
+              href={company.phoneHref}
+              className="mt-2 block font-display text-3xl tracking-wide hover:text-white/90"
+            >
+              {company.phone}
+            </a>
+            <p className="mt-4 text-sm text-white/65">{company.address}</p>
+            <Link
+              href="/contact"
+              className={cn(
+                buttonVariants(),
+                "mt-6 bg-signal text-signal-foreground hover:bg-signal/90",
+              )}
+            >
+              查看完整聯絡資訊
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
