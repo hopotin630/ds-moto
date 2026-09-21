@@ -1,3 +1,4 @@
+import { writeFile } from "fs/promises";
 import { NextResponse } from "next/server";
 import * as XLSX from "xlsx";
 import { requireAdmin } from "@/lib/auth";
@@ -24,19 +25,33 @@ export async function POST(request: Request) {
   }
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const workbook = XLSX.read(buffer, { type: "buffer", cellDates: true });
+  // Keep last upload for debugging year/mapping issues.
+  try {
+    await writeFile("/tmp/last-stock-import.xlsx", buffer);
+  } catch {
+    // non-fatal
+  }
+
+  const workbook = XLSX.read(buffer, {
+    type: "buffer",
+    cellDates: true,
+    cellNF: false,
+    cellText: false,
+  });
   const sheetName = workbook.SheetNames[0];
   if (!sheetName) {
     return NextResponse.json({ error: "Excel 沒有工作表" }, { status: 400 });
   }
 
   const sheet = workbook.Sheets[sheetName];
+  // raw:true keeps numbers/Dates so Manufacture YEAR is not lost to locale text.
   const aoa = XLSX.utils.sheet_to_json<(string | number | boolean | Date | null)[]>(
     sheet,
     {
       header: 1,
       defval: "",
-      raw: false,
+      raw: true,
+      dateNF: "yyyy",
     },
   );
 
@@ -54,6 +69,7 @@ export async function POST(request: Request) {
   });
   const valid = mapped.items.filter((item) => !item.skipped);
   const skipped = mapped.items.filter((item) => item.skipped);
+  const withYear = valid.filter((item) => item.year > 0).length;
 
   return NextResponse.json({
     sheetName,
@@ -63,6 +79,10 @@ export async function POST(request: Request) {
     totalRows: table.rows.length,
     validCount: valid.length,
     skippedCount: skipped.length,
+    yearCount: withYear,
+    yearColumn: mapped.yearColumn ?? null,
+    yearDiscovered: mapped.yearDiscovered ?? false,
+    yearSamples: mapped.yearSamples ?? [],
     matchedColumns: mapped.matched,
     unmatchedColumns: mapped.unmatched,
     items: mapped.items,

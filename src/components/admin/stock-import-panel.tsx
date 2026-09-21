@@ -12,6 +12,10 @@ type PreviewResponse = {
   totalRows: number;
   validCount: number;
   skippedCount: number;
+  yearCount?: number;
+  yearColumn?: string | null;
+  yearDiscovered?: boolean;
+  yearSamples?: string[];
   matchedColumns: string[];
   unmatchedColumns: string[];
   items: StockImportRow[];
@@ -121,7 +125,7 @@ export function StockImportPanel() {
           （其餘欄位忽略；匯入為新車，價格預設「請查詢」）
         </p>
         <p className="text-xs text-muted-foreground">
-          若 Make／年份／cc 空白，會依車型自動推斷品牌與排氣量；缺年份則顯示「—」，不會填成今年。
+          若 Make／cc 空白，會依車型自動推斷。年份會讀取數字或日期格式；若對應欄空白，會自動找其他含年份的欄。仍沒有則顯示「—」。
         </p>
         {loading ? <p className="text-sm text-muted-foreground">讀取中…</p> : null}
       </div>
@@ -138,12 +142,28 @@ export function StockImportPanel() {
             <p className="mt-1">
               共 {preview.totalRows} 列　可匯入 {preview.validCount}　略過{" "}
               {preview.skippedCount}
+              {typeof preview.yearCount === "number"
+                ? `　有年份 ${preview.yearCount}`
+                : ""}
             </p>
             {preview.detectedHeaders?.length ? (
               <p className="mt-2 text-muted-foreground">
                 偵測到表頭：{preview.detectedHeaders.join(" | ")}
               </p>
             ) : null}
+            {preview.yearColumn ? (
+              <p className="mt-1 text-muted-foreground">
+                年份欄：{preview.yearColumn}
+                {preview.yearDiscovered ? "（自動偵測）" : ""}
+                {preview.yearSamples?.length
+                  ? `　樣本：${preview.yearSamples.slice(0, 3).join(" / ")}`
+                  : "　（此欄沒有可讀取的年份值）"}
+              </p>
+            ) : (
+              <p className="mt-1 text-amber-800">
+                找不到年份欄。請確認 Excel 有 Manufacture YEAR／年份／YOM 等欄，且儲存格是年份數字。
+              </p>
+            )}
             <p className="mt-2 text-muted-foreground">
               已對應欄位：{preview.matchedColumns.join("、") || "無"}
             </p>

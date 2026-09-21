@@ -28,16 +28,31 @@ const FIELD_ALIASES: Record<string, string[]> = {
     "manufactureyear",
     "manuf year",
     "manuf. year",
+    "man year",
+    "man. year",
     "mfg year",
     "mfg. year",
     "mfr year",
+    "model year",
+    "modelyear",
+    "prod year",
+    "prod. year",
+    "built year",
     "year of manufacture",
+    "first reg",
+    "first registration",
+    "reg year",
+    "registration year",
     "yom",
     "yr",
     "year",
     "年份",
+    "年款",
     "製造年份",
     "出廠年份",
+    "出廠年",
+    "製造年",
+    "年",
     "manufacture",
   ],
   color: ["colour", "color", "顏色", "色"],
@@ -124,30 +139,76 @@ function pickField(
   return String(value).trim();
 }
 
-function parseYear(value: string): number {
-  if (!value) return 0;
-  const trimmed = value.trim();
-
-  // Excel serial date (approx 1900–2100)
-  if (/^\d{4,5}(\.0+)?$/.test(trimmed)) {
-    const n = Number(trimmed);
-    if (n >= 1900 && n <= 2100) return Math.round(n);
-    // Excel serial: days since 1899-12-30
-    if (n > 20000 && n < 60000) {
-      const date = excelSerialToDate(n);
-      const y = date.getUTCFullYear();
-      if (y >= 1980 && y <= 2100) return y;
-    }
-  }
-
-  const match = trimmed.match(/(19|20)\d{2}/);
-  if (match) return Number(match[0]);
-  return 0;
+function pickRawField(
+  row: Record<string, unknown>,
+  fieldToHeader: Partial<Record<ImportField, string>>,
+  field: ImportField,
+): unknown {
+  const key = fieldToHeader[field];
+  if (!key) return "";
+  return row[key];
 }
 
 function excelSerialToDate(serial: number): Date {
   const utcDays = Math.floor(serial - 25569);
   return new Date(utcDays * 86400 * 1000);
+}
+
+/** Parse a cell into a manufacture year. Avoid treating mileage as Excel serials. */
+export function cellToYear(
+  value: unknown,
+  options?: { allowSerial?: boolean },
+): number {
+  if (value == null || value === "") return 0;
+
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    const y = value.getUTCFullYear();
+    return y >= 1980 && y <= 2100 ? y : 0;
+  }
+
+  if (typeof value === "number" && Number.isFinite(value)) {
+    if (value >= 1980 && value <= 2100) return Math.round(value);
+    // Two-digit year in numeric form (e.g. 16 → 2016)
+    if (value >= 80 && value <= 99) return 1900 + Math.round(value);
+    if (value >= 0 && value <= 30) return 2000 + Math.round(value);
+    if (options?.allowSerial && value >= 30000 && value < 60000) {
+      const y = excelSerialToDate(value).getUTCFullYear();
+      if (y >= 1980 && y <= 2100) return y;
+    }
+    return 0;
+  }
+
+  if (typeof value === "boolean") return 0;
+
+  const trimmed = String(value).trim();
+  if (!trimmed || trimmed === "-" || trimmed === "—" || trimmed === "N/A") {
+    return 0;
+  }
+
+  // Pure number string / Excel serial as text
+  if (/^\d+(\.0+)?$/.test(trimmed)) {
+    return cellToYear(Number(trimmed), options);
+  }
+
+  // ISO / locale dates: 2016-01-01, 1/1/2016, 01-01-16
+  const iso = trimmed.match(/(?:^|[^\d])((?:19|20)\d{2})(?:[^\d]|$)/);
+  if (iso) {
+    const y = Number(iso[1]);
+    if (y >= 1980 && y <= 2100) return y;
+  }
+
+  // Compact 2-digit year only when clearly a year token
+  const twoDigit = trimmed.match(/^(?:['’]?|yr\s*|year\s*)(\d{2})$/i);
+  if (twoDigit) {
+    const n = Number(twoDigit[1]);
+    return n >= 80 ? 1900 + n : 2000 + n;
+  }
+
+  return 0;
+}
+
+function parseYear(value: string): number {
+  return cellToYear(value, { allowSerial: true });
 }
 
 function formatCc(value: string): string {
@@ -282,13 +343,14 @@ export function buildHeaderMap(headers: string[]): {
 /**
  * Find the header row by looking for Model + Colour/Make nearby,
  * so title rows above the real table are skipped.
+ * Also merges a following sub-header row (e.g. Manufacture + YEAR).
  */
 export function extractTableFromAoA(aoa: unknown[][]): {
   headers: string[];
   rows: Record<string, unknown>[];
   headerRowNumber: number;
 } {
-  const maxScan = Math.min(aoa.length, 15);
+  const maxScan = Math.min(aoa.length, 20);
   let headerIndex = 0;
   let bestScore = -1;
 
@@ -298,28 +360,66 @@ export function extractTableFromAoA(aoa: unknown[][]): {
     const unique = new Set(fields.filter(Boolean));
     let score = unique.size;
     if (unique.has("model")) score += 2;
-    if (unique.has("brand") || unique.has("year") || unique.has("color")) score += 1;
+    if (unique.has("brand") || unique.has("year") || unique.has("color")) {
+      score += 1;
+    }
+    // Bonus if next row looks like sub-headers completing "YEAR"
+    const next = (aoa[i + 1] ?? []).map((cell) => String(cell ?? "").trim());
+    if (next.some((cell) => /^(year|年份|yom|yr)$/i.test(cell))) {
+      score += 2;
+    }
     if (score > bestScore) {
       bestScore = score;
       headerIndex = i;
     }
   }
 
-  const headerCells = (aoa[headerIndex] ?? []).map((cell) =>
+  const primary = (aoa[headerIndex] ?? []).map((cell) =>
     String(cell ?? "").trim(),
   );
+  const secondary = (aoa[headerIndex + 1] ?? []).map((cell) =>
+    String(cell ?? "").trim(),
+  );
+
+  // Merge two-row headers when the next row is mostly short field fragments.
+  let dataStartIndex = headerIndex + 1;
+  const secondaryFieldHits = secondary.filter((cell) =>
+    Boolean(findFieldForHeader(cell) || /^(year|年份|yom|yr)$/i.test(cell)),
+  ).length;
+  const secondaryNonEmpty = secondary.filter(Boolean).length;
+  const shouldMerge =
+    secondaryNonEmpty > 0 &&
+    secondaryFieldHits >= 1 &&
+    secondaryNonEmpty <= Math.max(3, Math.ceil(primary.filter(Boolean).length / 2));
+
+  const width = Math.max(primary.length, secondary.length);
+  const headerCells: string[] = [];
+  for (let i = 0; i < width; i++) {
+    const a = primary[i] ?? "";
+    const b = shouldMerge ? (secondary[i] ?? "") : "";
+    const merged = [a, b].filter(Boolean).join(" ").trim();
+    headerCells.push(merged);
+  }
+  if (shouldMerge) dataStartIndex = headerIndex + 2;
+
   // Ensure unique header keys for sheet objects
+  const seen = new Map<string, number>();
   const headers = headerCells.map((header, index) => {
-    if (header) return header;
-    return `__EMPTY_${index}`;
+    if (!header) return `__EMPTY_${index}`;
+    const count = seen.get(header) ?? 0;
+    seen.set(header, count + 1);
+    return count === 0 ? header : `${header}__${count + 1}`;
   });
 
   const rows: Record<string, unknown>[] = [];
-  for (let i = headerIndex + 1; i < aoa.length; i++) {
+  for (let i = dataStartIndex; i < aoa.length; i++) {
     const cells = aoa[i] ?? [];
-    const allEmpty = cells.every(
-      (cell) => String(cell ?? "").trim() === "",
-    );
+    const allEmpty = cells.every((cell) => {
+      if (cell == null) return true;
+      if (typeof cell === "number") return false;
+      if (cell instanceof Date) return Number.isNaN(cell.getTime());
+      return String(cell).trim() === "";
+    });
     if (allEmpty) continue;
     const obj: Record<string, unknown> = {};
     headers.forEach((header, index) => {
@@ -335,6 +435,102 @@ export function extractTableFromAoA(aoa: unknown[][]): {
   };
 }
 
+/**
+ * If the mapped year column is empty, pick another column whose values
+ * look like manufacture years (1980–2100). Prefer year-like headers.
+ */
+function resolveYearHeader(
+  rows: Record<string, unknown>[],
+  headers: string[],
+  fieldToHeader: Partial<Record<ImportField, string>>,
+): { header?: string; discovered: boolean; samples: string[] } {
+  const samplesFor = (header: string) =>
+    rows
+      .slice(0, 5)
+      .map((row) => {
+        const v = row[header];
+        if (v instanceof Date) return v.toISOString();
+        return String(v ?? "");
+      })
+      .filter((v) => v !== "");
+
+  const scoreColumn = (header: string) => {
+    let hits = 0;
+    for (const row of rows) {
+      if (cellToYear(row[header], { allowSerial: false }) > 0) hits += 1;
+    }
+    const headerLooksYear = Boolean(
+      findFieldForHeader(header) === "year" ||
+        /year|年份|年款|yom|yr|manuf|mfg|出廠|製造/i.test(header),
+    );
+    // Need enough year-like values; ignore sparse noise.
+    const minHits = Math.max(2, Math.ceil(rows.length * 0.25));
+    if (hits < minHits && !(headerLooksYear && hits >= 1)) {
+      return { hits: 0, headerLooksYear };
+    }
+    return { hits: hits + (headerLooksYear ? rows.length : 0), headerLooksYear };
+  };
+
+  const mapped = fieldToHeader.year;
+  if (mapped) {
+    const mappedHits = rows.filter(
+      (row) => cellToYear(row[mapped], { allowSerial: true }) > 0,
+    ).length;
+    if (mappedHits > 0) {
+      return {
+        header: mapped,
+        discovered: false,
+        samples: samplesFor(mapped),
+      };
+    }
+  }
+
+  let best: { header: string; hits: number } | null = null;
+  for (const header of headers) {
+    if (header.startsWith("__EMPTY")) continue;
+    // Don't steal Model / Colour / Make / cc columns.
+    const field = findFieldForHeader(header);
+    if (field && field !== "year") continue;
+    const { hits } = scoreColumn(header);
+    if (hits > 0 && (!best || hits > best.hits)) {
+      best = { header, hits };
+    }
+  }
+
+  // Last resort: scan every numeric-looking column not already mapped.
+  if (!best) {
+    for (const header of headers) {
+      if (header.startsWith("__EMPTY")) continue;
+      if (
+        fieldToHeader.brand === header ||
+        fieldToHeader.model === header ||
+        fieldToHeader.color === header ||
+        fieldToHeader.displacement === header
+      ) {
+        continue;
+      }
+      const { hits } = scoreColumn(header);
+      if (hits > 0 && (!best || hits > best.hits)) {
+        best = { header, hits };
+      }
+    }
+  }
+
+  if (!best) {
+    return {
+      header: mapped,
+      discovered: false,
+      samples: mapped ? samplesFor(mapped) : [],
+    };
+  }
+
+  return {
+    header: best.header,
+    discovered: best.header !== mapped,
+    samples: samplesFor(best.header),
+  };
+}
+
 export function mapSheetRows(
   rows: Record<string, unknown>[],
   headers: string[],
@@ -343,16 +539,28 @@ export function mapSheetRows(
   items: StockImportRow[];
   matched: string[];
   unmatched: string[];
+  yearColumn?: string;
+  yearDiscovered?: boolean;
+  yearSamples?: string[];
 } {
   const { fieldToHeader, matched, unmatched } = buildHeaderMap(headers);
+  const yearResolved = resolveYearHeader(rows, headers, fieldToHeader);
+  if (yearResolved.header) {
+    fieldToHeader.year = yearResolved.header;
+    if (yearResolved.discovered) {
+      matched.push(`${yearResolved.header} → year（依內容自動偵測）`);
+    }
+  }
+
   const items: StockImportRow[] = [];
   const dataStart = options?.headerRowNumber ?? 1;
 
   rows.forEach((row, index) => {
     let brand = normalizeBrandName(pickField(row, fieldToHeader, "brand"));
     const model = pickField(row, fieldToHeader, "model");
-    const yearRaw = pickField(row, fieldToHeader, "year");
-    let year = parseYear(yearRaw);
+    let year = cellToYear(pickRawField(row, fieldToHeader, "year"), {
+      allowSerial: true,
+    });
     let color = normalizeColor(pickField(row, fieldToHeader, "color"));
     let displacement = formatCc(pickField(row, fieldToHeader, "displacement"));
 
@@ -384,7 +592,14 @@ export function mapSheetRows(
     });
   });
 
-  return { items, matched, unmatched };
+  return {
+    items,
+    matched,
+    unmatched,
+    yearColumn: yearResolved.header,
+    yearDiscovered: yearResolved.discovered,
+    yearSamples: yearResolved.samples,
+  };
 }
 
 const PLACEHOLDER_IMAGE =
