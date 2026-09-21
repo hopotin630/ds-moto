@@ -25,7 +25,7 @@ npm run dev
 
 Google Drive 直連因 OAuth 限制暫不可用。請從雲端硬碟下載 `Stock list.xlsx` 後上傳。
 
-可對應欄位：`USED/NEW`、`Make`、`Model`、`Manufacture YEAR`、`Colour`、`cc`。目前只匯入 `USED/NEW = new` 的列；其餘欄位會忽略。匯入為新車，價格預設「請查詢」。
+可對應欄位：`USED/NEW`、`Make`、`Model`、`Manufacture YEAR`、`Colour`、`cc`、`Selling Price`。目前只匯入 `USED/NEW = new` 且未全數 sold 的車款；同品牌＋車型合併為一款。
 
 ## 注意
 

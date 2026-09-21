@@ -8,6 +8,7 @@ export type StockImportRow = {
   year: number;
   color: string;
   displacement: string;
+  price: number;
   stockCondition?: string;
   saleStatus?: string;
   sheetName?: string;
@@ -69,6 +70,17 @@ const FIELD_ALIASES: Record<string, string[]> = {
     "capacity",
     "engine cc",
     "engine capacity",
+  ],
+  price: [
+    "selling price",
+    "sellingprice",
+    "sell price",
+    "sale price",
+    "list price",
+    "售價",
+    "賣價",
+    "價錢",
+    "價格",
   ],
   condition: [
     "used/new",
@@ -156,6 +168,15 @@ function findFieldForHeader(rawHeader: string): ImportField | null {
         if (normalized !== "status" && normalized !== "stock status" && normalized !== "銷售狀態") {
           continue;
         }
+      }
+      if (
+        field === "price" &&
+        /arrival|cost|tax|profit|deposit|rate|mic|option|receivable|payment/.test(
+          normalized,
+        ) &&
+        !/sell|sale|售|賣/.test(normalized)
+      ) {
+        continue;
       }
 
       if (score > 0 && (!best || score > best.score)) {
@@ -254,6 +275,19 @@ function formatCc(value: string): string {
   if (/cc$/i.test(trimmed)) return trimmed;
   const n = Number(String(trimmed).replace(/[^0-9.]/g, ""));
   return n > 0 ? `${Math.round(n)}cc` : "";
+}
+
+export function parsePrice(value: unknown): number {
+  if (value == null || value === "") return 0;
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value > 0 ? Math.round(value) : 0;
+  }
+  const cleaned = String(value)
+    .replace(/hkd|hk\$|港幣|\$|,|\s/gi, "")
+    .trim();
+  if (!cleaned || cleaned === "-" || cleaned === "—") return 0;
+  const n = Number(cleaned.replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
 }
 
 const KNOWN_BRANDS: Record<string, string> = {
@@ -655,6 +689,7 @@ export function mapSheetRows(
     });
     let color = normalizeColor(pickField(row, fieldToHeader, "color"));
     let displacement = formatCc(pickField(row, fieldToHeader, "displacement"));
+    const price = parsePrice(pickRawField(row, fieldToHeader, "price"));
     const stockCondition = conditionHeader
       ? String(pickRawField(row, fieldToHeader, "condition") ?? "").trim()
       : "";
@@ -677,6 +712,7 @@ export function mapSheetRows(
       year,
       color,
       displacement,
+      price,
       stockCondition: stockCondition || undefined,
       sheetName,
     };
@@ -708,6 +744,7 @@ export function mapSheetRows(
         year: 0,
         color: "",
         displacement: "",
+        price: 0,
         stockCondition,
         saleStatus,
         skipped: "缺少 Make / Model",
@@ -901,12 +938,18 @@ export function dedupeStockModels(items: StockImportRow[]): {
     const displacement =
       sorted.find((row) => row.displacement)?.displacement || "";
     const year = Math.max(0, ...sorted.map((row) => row.year || 0));
+    const priced = sorted.filter((row) => row.price > 0);
+    const price =
+      priced.length > 0
+        ? Math.max(...priced.map((row) => row.price))
+        : 0;
 
     unique.push({
       ...primary,
       year,
       color: colors,
       displacement,
+      price,
       stockCondition: primary.stockCondition || "new",
       saleStatus: primary.saleStatus || "",
     });
@@ -935,7 +978,7 @@ export function stockRowToCar(row: StockImportRow, existingId?: string): Car {
     model: row.model,
     // Keep 0 when Manufacture YEAR is blank — do not invent current year.
     year: row.year > 0 ? row.year : 0,
-    price: 0,
+    price: row.price > 0 ? row.price : 0,
     mileage: 0,
     fuel: "汽油",
     transmission: "",

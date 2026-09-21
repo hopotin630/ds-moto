@@ -139,6 +139,7 @@ export function StockImportPanel() {
           <code className="mx-1">Manufacture YEAR</code>
           <code className="mx-1">Colour</code>
           <code className="mx-1">cc</code>
+          <code className="mx-1">Selling Price</code>
         </p>
         <p className="text-xs text-muted-foreground">
           目前只匯入 <strong>USED/NEW = new</strong>；
@@ -245,6 +246,7 @@ export function StockImportPanel() {
                   <th className="px-3 py-2">Year</th>
                   <th className="px-3 py-2">Colour</th>
                   <th className="px-3 py-2">cc</th>
+                  <th className="px-3 py-2">Selling Price</th>
                   <th className="px-3 py-2">狀態</th>
                 </tr>
               </thead>
@@ -268,6 +270,11 @@ export function StockImportPanel() {
                     </td>
                     <td className="px-3 py-2">{item.color || "—"}</td>
                     <td className="px-3 py-2">{item.displacement || "—"}</td>
+                    <td className="px-3 py-2">
+                      {item.price > 0
+                        ? `$${item.price.toLocaleString("zh-HK")}`
+                        : "—"}
+                    </td>
                     <td className="px-3 py-2">
                       {item.skipped ? (
                         <span className="text-destructive">{item.skipped}</span>
