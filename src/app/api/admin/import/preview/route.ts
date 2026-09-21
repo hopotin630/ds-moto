@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import * as XLSX from "xlsx";
 import { requireAdmin } from "@/lib/auth";
-import { mapSheetRows } from "@/lib/stock-import";
+import { extractTableFromAoA, mapSheetRows } from "@/lib/stock-import";
 
 export const runtime = "nodejs";
 
@@ -24,31 +24,43 @@ export async function POST(request: Request) {
   }
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const workbook = XLSX.read(buffer, { type: "buffer" });
+  const workbook = XLSX.read(buffer, { type: "buffer", cellDates: true });
   const sheetName = workbook.SheetNames[0];
   if (!sheetName) {
     return NextResponse.json({ error: "Excel 沒有工作表" }, { status: 400 });
   }
 
   const sheet = workbook.Sheets[sheetName];
-  const json = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, {
-    defval: "",
-    raw: false,
-  });
+  const aoa = XLSX.utils.sheet_to_json<(string | number | boolean | Date | null)[]>(
+    sheet,
+    {
+      header: 1,
+      defval: "",
+      raw: false,
+    },
+  );
 
-  if (json.length === 0) {
+  if (!aoa.length) {
+    return NextResponse.json({ error: "工作表沒有資料" }, { status: 400 });
+  }
+
+  const table = extractTableFromAoA(aoa as unknown[][]);
+  if (table.rows.length === 0) {
     return NextResponse.json({ error: "工作表沒有資料列" }, { status: 400 });
   }
 
-  const headers = Object.keys(json[0] ?? {});
-  const mapped = mapSheetRows(json, headers);
+  const mapped = mapSheetRows(table.rows, table.headers, {
+    headerRowNumber: table.headerRowNumber,
+  });
   const valid = mapped.items.filter((item) => !item.skipped);
   const skipped = mapped.items.filter((item) => item.skipped);
 
   return NextResponse.json({
     sheetName,
     fileName: file.name,
-    totalRows: json.length,
+    headerRowNumber: table.headerRowNumber,
+    detectedHeaders: table.headers.filter((header) => !header.startsWith("__EMPTY")),
+    totalRows: table.rows.length,
     validCount: valid.length,
     skippedCount: skipped.length,
     matchedColumns: mapped.matched,

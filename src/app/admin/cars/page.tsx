@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { getCars } from "@/lib/content";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, formatYear } from "@/lib/format";
 import { shouldUnoptimizeImage } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
@@ -55,7 +55,8 @@ export default async function AdminCarsPage() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs text-muted-foreground">
-                {car.condition === "new" ? "新車" : "二手車"} · {car.year}
+                {car.condition === "new" ? "新車" : "二手車"} ·{" "}
+                {formatYear(car.year)}
               </p>
               <p className="truncate font-medium">
                 {car.brand} {car.model}

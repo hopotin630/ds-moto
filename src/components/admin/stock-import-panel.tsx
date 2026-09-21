@@ -7,6 +7,8 @@ import type { StockImportRow } from "@/lib/stock-import";
 type PreviewResponse = {
   sheetName: string;
   fileName: string;
+  headerRowNumber?: number;
+  detectedHeaders?: string[];
   totalRows: number;
   validCount: number;
   skippedCount: number;
@@ -118,6 +120,9 @@ export function StockImportPanel() {
           <code className="mx-1">cc</code>
           （其餘欄位忽略；匯入為新車，價格預設「請查詢」）
         </p>
+        <p className="text-xs text-muted-foreground">
+          若 Make／年份／cc 空白，會依車型自動推斷品牌與排氣量；缺年份則顯示「—」，不會填成今年。
+        </p>
         {loading ? <p className="text-sm text-muted-foreground">讀取中…</p> : null}
       </div>
 
@@ -126,11 +131,19 @@ export function StockImportPanel() {
           <div className="rounded-md border bg-card p-4 text-sm">
             <p>
               檔案：{preview.fileName}　工作表：{preview.sheetName}
+              {preview.headerRowNumber
+                ? `　表頭列：第 ${preview.headerRowNumber} 列`
+                : ""}
             </p>
             <p className="mt-1">
               共 {preview.totalRows} 列　可匯入 {preview.validCount}　略過{" "}
               {preview.skippedCount}
             </p>
+            {preview.detectedHeaders?.length ? (
+              <p className="mt-2 text-muted-foreground">
+                偵測到表頭：{preview.detectedHeaders.join(" | ")}
+              </p>
+            ) : null}
             <p className="mt-2 text-muted-foreground">
               已對應欄位：{preview.matchedColumns.join("、") || "無"}
             </p>
@@ -182,7 +195,9 @@ export function StockImportPanel() {
                     <td className="px-3 py-2">{item.rowNumber}</td>
                     <td className="px-3 py-2">{item.brand || "—"}</td>
                     <td className="px-3 py-2">{item.model || "—"}</td>
-                    <td className="px-3 py-2">{item.year}</td>
+                    <td className="px-3 py-2">
+                      {item.year > 0 ? item.year : "—"}
+                    </td>
                     <td className="px-3 py-2">{item.color || "—"}</td>
                     <td className="px-3 py-2">{item.displacement || "—"}</td>
                     <td className="px-3 py-2">

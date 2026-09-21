@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { formatMileage, formatPrice } from "@/lib/format";
+import { formatMileage, formatPrice, formatYear } from "@/lib/format";
 import { shouldUnoptimizeImage } from "@/lib/image";
 import type { Car } from "@/lib/types";
 
@@ -33,7 +33,7 @@ export function CarCard({ car }: CarCardProps) {
       <div className="space-y-3 p-4 sm:p-5">
         <div>
           <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">
-            {car.brand} · {car.year}
+            {car.brand} · {formatYear(car.year)}
           </p>
           <h3 className="mt-1 font-display text-xl text-foreground">
             {car.model}

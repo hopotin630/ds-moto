@@ -12,8 +12,14 @@ export function formatMileage(mileage: number): string {
   return `${mileage.toLocaleString("zh-HK")} 公里`;
 }
 
+export function formatYear(year: number): string {
+  if (!year || year <= 0) return "年份待確認";
+  return String(year);
+}
+
 export function slugifyId(brand: string, model: string, year: number): string {
-  const base = `${brand}-${model}-${year}`
+  const yearPart = year > 0 ? String(year) : "na";
+  const base = `${brand}-${model}-${yearPart}`
     .toLowerCase()
     .replace(/[^a-z0-9\u4e00-\u9fff]+/gi, "-")
     .replace(/^-|-$/g, "");

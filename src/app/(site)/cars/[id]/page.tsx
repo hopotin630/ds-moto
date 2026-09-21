@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getCarById, getCars, getCompany } from "@/lib/content";
-import { formatMileage, formatPrice } from "@/lib/format";
+import { formatMileage, formatPrice, formatYear } from "@/lib/format";
 import { shouldUnoptimizeImage } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +39,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
   if (!car) notFound();
 
   const specs = [
-    { label: "年份", value: String(car.year) },
+    { label: "年份", value: formatYear(car.year) },
     { label: "里程", value: formatMileage(car.mileage) },
     { label: "動力", value: car.fuel },
     { label: "變速箱", value: car.transmission },
