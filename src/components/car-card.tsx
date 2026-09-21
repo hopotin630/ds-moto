@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { formatMileage, formatPrice } from "@/lib/format";
+import { shouldUnoptimizeImage } from "@/lib/image";
 import type { Car } from "@/lib/types";
 
 type CarCardProps = {
@@ -21,7 +22,7 @@ export function CarCard({ car }: CarCardProps) {
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition duration-700 group-hover:scale-105"
-          unoptimized={car.image.startsWith("/uploads/")}
+          unoptimized={shouldUnoptimizeImage(car.image)}
         />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-asphalt/55 to-transparent" />
         <Badge className="absolute top-3 left-3 border-0 bg-asphalt/85 text-white">

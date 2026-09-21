@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getCarById, getCars, getCompany } from "@/lib/content";
 import { formatMileage, formatPrice } from "@/lib/format";
+import { shouldUnoptimizeImage } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -73,7 +74,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 65vw"
-              unoptimized={car.image.startsWith("/uploads/")}
+              unoptimized={shouldUnoptimizeImage(car.image)}
             />
           </div>
 

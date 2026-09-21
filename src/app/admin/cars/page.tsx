@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { getCars } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
+import { shouldUnoptimizeImage } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -48,7 +49,7 @@ export default async function AdminCarsPage() {
                   fill
                   className="object-cover"
                   sizes="112px"
-                  unoptimized={car.image.startsWith("/uploads/")}
+                  unoptimized={shouldUnoptimizeImage(car.image)}
                 />
               ) : null}
             </div>

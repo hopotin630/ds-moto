@@ -286,7 +286,7 @@ export function CarForm({ initial, mode }: CarFormProps) {
               alt={form.imageAlt || "預覽"}
               fill
               className="object-cover"
-              unoptimized={form.image.startsWith("/uploads/")}
+              unoptimized={form.image.startsWith("/") ? form.image.startsWith("/uploads/") : true}
             />
           </div>
         ) : null}
