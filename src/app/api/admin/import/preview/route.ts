@@ -69,7 +69,8 @@ export async function POST(request: Request) {
   }
 
   const rawValid = parsed.items.filter((item) => !item.skipped);
-  const { unique, duplicateCount } = dedupeStockModels(rawValid);
+  const { unique, duplicateCount, allSoldModelCount } =
+    dedupeStockModels(rawValid);
   const withYear = unique.filter((item) => item.year > 0).length;
   const newCount = parsed.sheets.reduce((sum, sheet) => sum + sheet.newCount, 0);
   const usedSkippedCount = parsed.sheets.reduce(
@@ -93,6 +94,7 @@ export async function POST(request: Request) {
     validCount: unique.length,
     skippedCount: parsed.items.length - rawValid.length,
     duplicateMergedCount: duplicateCount,
+    allSoldModelCount,
     yearCount: withYear,
     yearColumn: primary?.yearColumn ?? null,
     yearDiscovered: false,
@@ -105,7 +107,7 @@ export async function POST(request: Request) {
     unmatchedColumns: primary?.unmatchedColumns ?? [],
     sheets: parsed.sheets,
     skippedSheets: parsed.skippedSheets,
-    // Importable unique models only (duplicates already merged).
+    // Importable unique models only (duplicates merged; all-sold models dropped).
     items: unique,
   });
 }

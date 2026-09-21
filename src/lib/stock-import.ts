@@ -9,6 +9,7 @@ export type StockImportRow = {
   color: string;
   displacement: string;
   stockCondition?: string;
+  saleStatus?: string;
   sheetName?: string;
   skipped?: string;
 };
@@ -693,17 +694,8 @@ export function mapSheetRows(
       items.push({
         ...base,
         stockCondition: stockCondition || "空白",
+        saleStatus,
         skipped: `USED/NEW=${stockCondition || "空白"}（暫只匯入 new）`,
-      });
-      return;
-    }
-
-    if (isSoldStatus(saleStatus)) {
-      soldSkippedCount += 1;
-      items.push({
-        ...base,
-        stockCondition: stockCondition || "new",
-        skipped: `已售出（Status=${saleStatus}）`,
       });
       return;
     }
@@ -717,17 +709,25 @@ export function mapSheetRows(
         color: "",
         displacement: "",
         stockCondition,
+        saleStatus,
         skipped: "缺少 Make / Model",
       });
       return;
     }
 
-    newCount += 1;
+    // Keep sold NEW rows for model-level Status check (skip only if ALL sold).
+    if (isSoldStatus(saleStatus)) {
+      soldSkippedCount += 1;
+    } else {
+      newCount += 1;
+    }
+
     items.push({
       ...base,
       brand: brand || "未知品牌",
       model: model || "未知車型",
       stockCondition: stockCondition || "new",
+      saleStatus,
     });
   });
 
@@ -861,16 +861,19 @@ function mergeColorValues(colors: string[]): string {
 }
 
 /**
- * One catalog entry per Make+Model. Colours merge into the colour field;
- * prefer the newest year and first known cc.
+ * One catalog entry per Make+Model.
+ * - If every NEW unit of that model is Status=sold → skip the model.
+ * - Otherwise keep one entry; colours from available units merge into colour field.
  */
 export function dedupeStockModels(items: StockImportRow[]): {
   unique: StockImportRow[];
   duplicateCount: number;
+  allSoldModelCount: number;
 } {
   const groups = new Map<string, StockImportRow[]>();
   for (const item of items) {
     if (item.skipped) continue;
+    if (!isNewStockCondition(item.stockCondition || "new")) continue;
     const key = normalizeModelKey(item.brand, item.model);
     const list = groups.get(key) ?? [];
     list.push(item);
@@ -879,11 +882,17 @@ export function dedupeStockModels(items: StockImportRow[]): {
 
   const unique: StockImportRow[] = [];
   let duplicateCount = 0;
+  let allSoldModelCount = 0;
 
   for (const group of groups.values()) {
-    duplicateCount += Math.max(0, group.length - 1);
-    // Prefer newer sheet / higher year rows first.
-    const sorted = [...group].sort((a, b) => {
+    const available = group.filter((row) => !isSoldStatus(row.saleStatus));
+    if (available.length === 0) {
+      allSoldModelCount += 1;
+      continue;
+    }
+
+    duplicateCount += Math.max(0, available.length - 1);
+    const sorted = [...available].sort((a, b) => {
       if (a.year !== b.year) return b.year - a.year;
       return (b.sheetName || "").localeCompare(a.sheetName || "");
     });
@@ -899,6 +908,7 @@ export function dedupeStockModels(items: StockImportRow[]): {
       color: colors,
       displacement,
       stockCondition: primary.stockCondition || "new",
+      saleStatus: primary.saleStatus || "",
     });
   }
 
@@ -908,7 +918,7 @@ export function dedupeStockModels(items: StockImportRow[]): {
     return a.model.localeCompare(b.model, "en");
   });
 
-  return { unique, duplicateCount };
+  return { unique, duplicateCount, allSoldModelCount };
 }
 
 const PLACEHOLDER_IMAGE =

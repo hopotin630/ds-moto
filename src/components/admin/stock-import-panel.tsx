@@ -22,6 +22,7 @@ type PreviewResponse = {
   soldSkippedCount?: number;
   rawValidCount?: number;
   duplicateMergedCount?: number;
+  allSoldModelCount?: number;
   matchedColumns: string[];
   unmatchedColumns: string[];
   sheets?: Array<{
@@ -139,8 +140,9 @@ export function StockImportPanel() {
           <code className="mx-1">cc</code>
         </p>
         <p className="text-xs text-muted-foreground">
-          目前只匯入 <strong>USED/NEW = new</strong> 且尚未售出的列；
-          <strong>同品牌＋車型只保留一款</strong>，不同顏色合併寫入顏色欄。
+          目前只匯入 <strong>USED/NEW = new</strong>；
+          <strong>同品牌＋車型只保留一款</strong>（顏色合併寫入顏色欄）。
+          若該款 Status <strong>全部是 sold</strong> 則整款略過。
         </p>
         {loading ? <p className="text-sm text-muted-foreground">讀取中…</p> : null}
       </div>
@@ -161,9 +163,9 @@ export function StockImportPanel() {
               preview.duplicateMergedCount > 0
                 ? `　同款合併 ${preview.duplicateMergedCount} 筆`
                 : ""}
-              {typeof preview.soldSkippedCount === "number" &&
-              preview.soldSkippedCount > 0
-                ? `　已售略過 ${preview.soldSkippedCount}`
+              {typeof preview.allSoldModelCount === "number" &&
+              preview.allSoldModelCount > 0
+                ? `　全部 sold 略過 ${preview.allSoldModelCount} 款`
                 : ""}
               {typeof preview.usedSkippedCount === "number" &&
               preview.usedSkippedCount > 0
@@ -191,7 +193,7 @@ export function StockImportPanel() {
             ) : null}
             {preview.conditionColumn ? (
               <p className="mt-1 text-muted-foreground">
-                USED/NEW 欄：{preview.conditionColumn}（只匯入 new，且略過已售）
+                USED/NEW 欄：{preview.conditionColumn}（只匯入 new；同款全 sold 則略過）
               </p>
             ) : (
               <p className="mt-1 text-amber-800">
