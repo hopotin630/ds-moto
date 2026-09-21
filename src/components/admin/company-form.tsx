@@ -50,6 +50,8 @@ export function CompanyForm({ initial }: { initial: Company }) {
       emailHref: form.emailHref,
       address: form.address,
       mapUrl: form.mapUrl,
+      mapLat: Number(form.mapLat) || 22.3201939,
+      mapLng: Number(form.mapLng) || 114.1642441,
       about: form.about,
       hours,
       notes: form.notesText
@@ -122,6 +124,26 @@ export function CompanyForm({ initial }: { initial: Company }) {
             id="mapUrl"
             value={form.mapUrl}
             onChange={(e) => update("mapUrl", e.target.value)}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="mapLat">地圖緯度</Label>
+          <Input
+            id="mapLat"
+            type="number"
+            step="any"
+            value={form.mapLat}
+            onChange={(e) => update("mapLat", Number(e.target.value))}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="mapLng">地圖經度</Label>
+          <Input
+            id="mapLng"
+            type="number"
+            step="any"
+            value={form.mapLng}
+            onChange={(e) => update("mapLng", Number(e.target.value))}
           />
         </div>
         <div className="space-y-2">

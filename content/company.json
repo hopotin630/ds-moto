@@ -8,6 +8,8 @@
   "emailHref": "",
   "address": "九龍大角咀晏架街 10 號周演森信託基金大廈地下",
   "mapUrl": "https://maps.app.goo.gl/eJyWrKZknAtQn5Za6",
+  "mapLat": 22.3201939,
+  "mapLng": 114.1642441,
   "hours": [
     { "days": "星期一至星期六", "time": "11:00 – 19:00" },
     { "days": "星期日、勞工假期", "time": "休息" }

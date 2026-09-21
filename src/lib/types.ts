@@ -34,6 +34,8 @@ export type Company = {
   emailHref: string;
   address: string;
   mapUrl: string;
+  mapLat: number;
+  mapLng: number;
   hours: CompanyHour[];
   about: string;
   notes: string[];

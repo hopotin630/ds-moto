@@ -31,6 +31,8 @@ export async function PUT(request: Request) {
     emailHref: email ? `mailto:${email}` : "",
     address: body.address.trim(),
     mapUrl: body.mapUrl?.trim() || "",
+    mapLat: Number(body.mapLat) || 22.3201939,
+    mapLng: Number(body.mapLng) || 114.1642441,
     about: body.about?.trim() || "",
     hours: Array.isArray(body.hours) ? body.hours : [],
     notes: Array.isArray(body.notes) ? body.notes : [],

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { CarCard } from "@/components/car-card";
+import { StoreMap } from "@/components/store-map";
 import { buttonVariants } from "@/components/ui/button";
 import { getCars, getCompany } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -136,8 +137,8 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-          <div>
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-stretch">
+          <div className="flex flex-col justify-center">
             <h2 className="font-display text-3xl sm:text-4xl">來店前先認識我們</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
               {company.about}
@@ -152,11 +153,20 @@ export default async function HomePage() {
               {company.phone}
             </a>
             <p className="mt-4 text-sm text-white/65">{company.address}</p>
+            <div className="mt-5">
+              <StoreMap
+                lat={company.mapLat}
+                lng={company.mapLng}
+                title={company.name}
+                mapUrl={company.mapUrl}
+                heightClassName="h-44 sm:h-52"
+              />
+            </div>
             <Link
               href="/contact"
               className={cn(
                 buttonVariants(),
-                "mt-6 bg-signal text-signal-foreground hover:bg-signal/90",
+                "mt-5 bg-signal text-signal-foreground hover:bg-signal/90",
               )}
             >
               查看完整聯絡資訊

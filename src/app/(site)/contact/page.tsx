@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StoreMap } from "@/components/store-map";
 import { buttonVariants } from "@/components/ui/button";
 import { getCompany } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -48,17 +49,6 @@ export default async function ContactPage() {
               {company.address}
             </a>
           </div>
-          <div>
-            <p className="text-sm text-muted-foreground">Google 地圖</p>
-            <a
-              href={company.mapUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1 block text-sm text-signal hover:underline"
-            >
-              開啟地圖導航
-            </a>
-          </div>
           <div className="flex flex-wrap gap-3 pt-2">
             <a
               href={company.phoneHref}
@@ -104,6 +94,20 @@ export default async function ContactPage() {
             </ul>
           )}
         </div>
+      </div>
+
+      <div className="mt-6 overflow-hidden rounded-md border border-border/80 bg-asphalt">
+        <div className="border-b border-white/10 px-4 py-3 text-sm text-white/70 sm:px-6">
+          店舖位置 · {company.address}
+        </div>
+        <StoreMap
+          lat={company.mapLat}
+          lng={company.mapLng}
+          title={company.name}
+          mapUrl={company.mapUrl}
+          className="rounded-none border-0"
+          heightClassName="h-64 sm:h-80"
+        />
       </div>
     </div>
   );
