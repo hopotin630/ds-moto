@@ -22,11 +22,5 @@
     "title": "新增二手車資料",
     "done": false,
     "createdAt": "2026-09-21T00:00:00.000Z"
-  },
-  {
-    "id": "todo-review-contact",
-    "title": "確認電話、WhatsApp、地圖與營業時間",
-    "done": true,
-    "createdAt": "2026-09-21T00:00:00.000Z"
   }
 ]
