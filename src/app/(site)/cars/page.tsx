@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CarCard } from "@/components/car-card";
 import { CarFilters } from "@/components/car-filters";
-import { getBrands, getCars } from "@/lib/content";
+import { getBrands, getCars, getCompany } from "@/lib/content";
 import { shouldUnoptimizeImage } from "@/lib/image";
 import type { Car, CarCondition } from "@/lib/types";
 
@@ -63,9 +63,10 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
   const q = params.q?.trim().toLowerCase();
   const hasBrand = Boolean(brand && brand !== "all");
 
-  const [cars, brands] = await Promise.all([
+  const [cars, brands, company] = await Promise.all([
     getCars(),
     getBrands(condition),
+    getCompany(),
   ]);
 
   const scoped = cars.filter((car) => {
@@ -210,7 +211,11 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {models.map((car) => (
-            <CarCard key={car.id} car={car} />
+            <CarCard
+              key={car.id}
+              car={car}
+              whatsappHref={company.whatsappHref}
+            />
           ))}
         </div>
       )}
