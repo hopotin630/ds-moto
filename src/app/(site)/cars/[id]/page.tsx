@@ -6,7 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getCarById, getCars, getCompany } from "@/lib/content";
-import { formatMileage, formatPrice, formatYear } from "@/lib/format";
+import {
+  buildCarWhatsAppHref,
+  formatMileage,
+  formatPrice,
+  formatYear,
+} from "@/lib/format";
 import { shouldUnoptimizeImage } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
@@ -145,7 +150,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
             </a>
             {company.whatsappHref ? (
               <a
-                href={company.whatsappHref}
+                href={buildCarWhatsAppHref(company.whatsappHref, car)}
                 target="_blank"
                 rel="noreferrer"
                 className={cn(
@@ -153,7 +158,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                   "w-full bg-[#25D366] text-white hover:bg-[#1ebe57]",
                 )}
               >
-                WhatsApp {company.whatsapp}
+                WhatsApp 查詢此車
               </a>
             ) : null}
             <a

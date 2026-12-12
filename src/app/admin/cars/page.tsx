@@ -51,7 +51,7 @@ export default async function AdminCarsPage({
           <p className="mt-1 text-sm text-muted-foreground">
             {hasBrand
               ? `${brand} · 共 ${cars.filter((car) => car.brand === brand).length} 款`
-              : `先選品牌 · 共 ${cars.length} 款${newCount ? `（新車 ${newCount}）` : ""} · ${brandSummaries.length} 個品牌`}
+              : `共 ${cars.length} 款${newCount ? `（新車 ${newCount}）` : ""} · ${brandSummaries.length} 個品牌`}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -83,9 +83,6 @@ export default async function AdminCarsPage({
         </p>
       ) : !hasBrand ? (
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">
-            Step 1：選擇品牌後再管理該品牌車款。
-          </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {brandSummaries.map((item) => (
               <Link
