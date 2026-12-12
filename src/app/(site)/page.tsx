@@ -15,46 +15,19 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative min-h-[88vh] overflow-hidden bg-asphalt text-white">
-        <Image
-          src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=80"
-          alt="電單車展間氣氛"
-          fill
-          priority
-          className="animate-kenburns object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-asphalt via-asphalt/80 to-asphalt/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-asphalt via-transparent to-asphalt/40" />
-
-        <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20">
-          <div className="animate-rise">
-            <BrandLogo height={96} priority />
-          </div>
-          <p className="animate-rise mt-4 font-display text-4xl tracking-wide text-white sm:text-5xl md:text-6xl">
+      <section className="relative overflow-hidden bg-asphalt text-white">
+        <div className="animate-rise relative z-20 px-4 py-10 text-center md:hidden">
+          <BrandLogo height={56} priority className="mx-auto" />
+          <p className="mt-3 font-display text-3xl tracking-wide">
             {company.name}
           </p>
-          <p
-            className="animate-rise mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm tracking-[0.22em] text-white/75 uppercase sm:text-base"
-            aria-label="目錄品牌 CFMOTO 與 ZXMOTO"
-          >
-            <span className="font-medium text-white">CFMOTO</span>
-            <span className="text-white/35" aria-hidden>
-              /
-            </span>
-            <span className="font-medium text-white">ZXMOTO</span>
-          </p>
-          <h1 className="animate-rise-delay mt-4 max-w-xl text-balance text-lg font-medium text-white/90 sm:text-xl">
-            {company.tagline}
-          </h1>
-          <p className="animate-rise-delay mt-3 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
-            純目錄展示，不含線上購買。歡迎電話或來店諮詢車況與賞車時間。
-          </p>
-          <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
+          <p className="mt-2 text-sm text-white/75">{company.tagline}</p>
+          <p className="mt-2 text-xs text-white/55">純目錄展示，不含線上購買。</p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             <Link
               href="/cars"
               className={cn(
-                buttonVariants({ size: "lg" }),
+                buttonVariants({ size: "sm" }),
                 "bg-signal text-signal-foreground hover:bg-signal/90",
               )}
             >
@@ -66,23 +39,100 @@ export default async function HomePage() {
                 target="_blank"
                 rel="noreferrer"
                 className={cn(
-                  buttonVariants({ size: "lg", variant: "outline" }),
+                  buttonVariants({ size: "sm", variant: "outline" }),
                   "border-white/35 bg-white/5 text-white hover:bg-white/15 hover:text-white",
                 )}
               >
-                WhatsApp 查詢
+                WhatsApp
               </a>
-            ) : (
-              <Link
-                href="/contact"
-                className={cn(
-                  buttonVariants({ size: "lg", variant: "outline" }),
-                  "border-white/35 bg-white/5 text-white hover:bg-white/15 hover:text-white",
-                )}
-              >
-                聯絡我們
-              </Link>
-            )}
+            ) : null}
+          </div>
+        </div>
+
+        <div className="relative grid min-h-[70vh] grid-rows-2 md:min-h-[88vh] md:grid-rows-1 md:grid-cols-2">
+          <Link
+            href="/cars?brand=ZXMOTO"
+            className="group relative flex min-h-[42vh] flex-col justify-end overflow-hidden md:min-h-[88vh]"
+          >
+            <Image
+              src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80"
+              alt="ZXMOTO 車款目錄"
+              fill
+              priority
+              className="animate-kenburns object-cover transition duration-700 group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-asphalt via-asphalt/55 to-asphalt/25" />
+            <div className="absolute inset-0 bg-asphalt/20 transition duration-500 group-hover:bg-asphalt/5" />
+            <div className="relative z-10 px-6 pb-10 pt-16 sm:px-8 sm:pb-14 md:pb-20">
+              <p className="animate-rise font-display text-4xl tracking-wide sm:text-5xl md:text-6xl">
+                ZXMOTO
+              </p>
+              <span className="animate-rise-delay mt-5 inline-block text-sm text-white/80 underline-offset-4 group-hover:underline">
+                進入 ZXMOTO →
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            href="/cars?brand=CFMOTO"
+            className="group relative flex min-h-[42vh] flex-col justify-end overflow-hidden border-t border-white/10 md:min-h-[88vh] md:border-t-0 md:border-l"
+          >
+            <Image
+              src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1600&q=80"
+              alt="CFMOTO 車款目錄"
+              fill
+              priority
+              className="animate-kenburns object-cover transition duration-700 group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-asphalt via-asphalt/55 to-asphalt/25" />
+            <div className="absolute inset-0 bg-asphalt/20 transition duration-500 group-hover:bg-asphalt/5" />
+            <div className="relative z-10 px-6 pb-10 pt-16 sm:px-8 sm:pb-14 md:pb-20 md:text-right">
+              <p className="animate-rise font-display text-4xl tracking-wide sm:text-5xl md:text-6xl">
+                CFMOTO
+              </p>
+              <span className="animate-rise-delay mt-5 inline-block text-sm text-white/80 underline-offset-4 group-hover:underline">
+                進入 CFMOTO →
+              </span>
+            </div>
+          </Link>
+
+          <div className="pointer-events-none absolute inset-x-0 top-[18%] z-20 hidden justify-center px-4 md:flex">
+            <div className="pointer-events-auto animate-rise-delay-2 max-w-lg text-center [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]">
+              <BrandLogo height={64} priority className="mx-auto" />
+              <p className="mt-3 font-display text-4xl tracking-wide md:text-5xl">
+                {company.name}
+              </p>
+              <p className="mt-2 text-base text-white/80">{company.tagline}</p>
+              <p className="mt-2 text-sm text-white/60">
+                純目錄展示，不含線上購買。
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                <Link
+                  href="/cars"
+                  className={cn(
+                    buttonVariants({ size: "sm" }),
+                    "bg-signal text-signal-foreground hover:bg-signal/90",
+                  )}
+                >
+                  瀏覽車盤
+                </Link>
+                {company.whatsappHref ? (
+                  <a
+                    href={company.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(
+                      buttonVariants({ size: "sm", variant: "outline" }),
+                      "border-white/35 bg-white/5 text-white hover:bg-white/15 hover:text-white",
+                    )}
+                  >
+                    WhatsApp
+                  </a>
+                ) : null}
+              </div>
+            </div>
           </div>
         </div>
       </section>
