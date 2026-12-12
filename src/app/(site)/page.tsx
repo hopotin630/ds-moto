@@ -34,6 +34,16 @@ export default async function HomePage() {
           <p className="animate-rise mt-4 font-display text-4xl tracking-wide text-white sm:text-5xl md:text-6xl">
             {company.name}
           </p>
+          <p
+            className="animate-rise mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm tracking-[0.22em] text-white/75 uppercase sm:text-base"
+            aria-label="目錄品牌 CFMOTO 與 ZXMOTO"
+          >
+            <span className="font-medium text-white">CFMOTO</span>
+            <span className="text-white/35" aria-hidden>
+              /
+            </span>
+            <span className="font-medium text-white">ZXMOTO</span>
+          </p>
           <h1 className="animate-rise-delay mt-4 max-w-xl text-balance text-lg font-medium text-white/90 sm:text-xl">
             {company.tagline}
           </h1>
