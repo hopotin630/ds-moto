@@ -61,6 +61,7 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
   const condition = isCondition(params.condition) ? params.condition : undefined;
   const brand = params.brand?.trim();
   const q = params.q?.trim().toLowerCase();
+  const showAllModels = brand === "all";
   const hasBrand = Boolean(brand && brand !== "all");
 
   const [cars, brands, company] = await Promise.all([
@@ -81,8 +82,8 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
         ? "二手車目錄"
         : "車款目錄";
 
-  // Step 1: brand index — no car grid yet
-  if (!hasBrand && !q) {
+  // Brand index — until a brand,「全部車款」, or search is chosen
+  if (!hasBrand && !showAllModels && !q) {
     const brandSummaries = groupBrandSummaries(scoped);
 
     return (
@@ -107,6 +108,17 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
           </div>
         ) : (
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Link
+              href={`/cars${buildQuery({ condition, brand: "all" })}`}
+              className="group overflow-hidden rounded-md border border-border/80 bg-asphalt transition hover:-translate-y-0.5 hover:border-signal/40"
+            >
+              <div className="relative flex aspect-[16/10] flex-col justify-end bg-asphalt p-4 text-white">
+                <p className="font-display text-2xl">全部車款</p>
+                <p className="mt-1 text-sm text-white/75">
+                  {scoped.length} 款車型 →
+                </p>
+              </div>
+            </Link>
             {brandSummaries.map((item) => (
               <Link
                 key={item.brand}
@@ -140,7 +152,7 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
     );
   }
 
-  // Step 2: models for one brand (or search results)
+  // Models for one brand, all models, or search results
   const filtered = scoped.filter((car) => {
     if (hasBrand && car.brand !== brand) return false;
     if (q) {
@@ -155,12 +167,12 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
     a.model.localeCompare(b.model, "en"),
   );
 
+  const heading = hasBrand ? brand : showAllModels ? "全部車款" : title;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="max-w-2xl">
-        <h1 className="font-display text-4xl sm:text-5xl">
-          {hasBrand ? brand : title}
-        </h1>
+        <h1 className="font-display text-4xl sm:text-5xl">{heading}</h1>
         <p className="mt-3">
           <Link
             href={`/cars${buildQuery({ condition })}`}
@@ -183,7 +195,7 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
 
       {models.length === 0 ? (
         <div className="mt-12 rounded-md border border-dashed border-border bg-card/50 px-6 py-16 text-center">
-          <p className="font-display text-2xl">此品牌目前沒有車款</p>
+          <p className="font-display text-2xl">目前沒有車款</p>
           <p className="mt-2 text-sm text-muted-foreground">
             <Link
               href={`/cars${buildQuery({ condition })}`}

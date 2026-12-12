@@ -119,9 +119,6 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl">精選車盤</h2>
-              <p className="mt-2 text-muted-foreground">
-                先掃幾台現貨，再進詳情或用 WhatsApp 帶車款名查詢。
-              </p>
             </div>
             <Link
               href="/cars"

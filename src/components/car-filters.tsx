@@ -80,7 +80,7 @@ export function CarFilters({ brands, mode = "brands" }: CarFiltersProps) {
             value={brand}
             onValueChange={(value) =>
               pushParams((params) => {
-                if (!value || value === "all") params.delete("brand");
+                if (!value || value === "brands") params.delete("brand");
                 else params.set("brand", value);
                 params.delete("q");
               })
@@ -88,11 +88,12 @@ export function CarFilters({ brands, mode = "brands" }: CarFiltersProps) {
           >
             <SelectTrigger id="brand" className="w-full bg-background/80">
               <SelectValue>
-                {brand === "all" ? "返回全部品牌" : brand}
+                {brand === "all" ? "全部車款" : brand === "brands" ? "品牌列表" : brand}
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">返回全部品牌</SelectItem>
+              <SelectItem value="brands">品牌列表</SelectItem>
+              <SelectItem value="all">全部車款</SelectItem>
               {brands.map((item) => (
                 <SelectItem key={item} value={item}>
                   {item}
@@ -125,12 +126,12 @@ export function CarFilters({ brands, mode = "brands" }: CarFiltersProps) {
       ) : (
         <div className="space-y-1.5">
           <label htmlFor="q" className="text-xs text-muted-foreground">
-            直接搜尋車型
+            搜尋車型
           </label>
           <Input
             id="q"
             defaultValue={q}
-            placeholder="輸入車型名稱可略過選品牌"
+            placeholder="例如 NMAX、CB400"
             className="bg-background/80"
             onChange={(event) => {
               const value = event.target.value.trim();
