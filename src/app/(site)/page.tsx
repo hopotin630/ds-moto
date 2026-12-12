@@ -88,28 +88,13 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-3xl text-foreground sm:text-4xl">
-            先選品牌，再看車款
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            進入目錄後會先看到品牌，點選後才顯示車型。新車與二手分開瀏覽，方便對照。
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Link
             href="/cars?condition=new"
             className="group relative overflow-hidden rounded-md border border-border/80 bg-primary px-6 py-10 text-primary-foreground transition duration-300 hover:brightness-110"
           >
-            <p className="text-xs tracking-[0.25em] uppercase opacity-70">
-              目錄入口
-            </p>
-            <p className="mt-3 font-display text-3xl transition duration-300 group-hover:translate-x-0.5">
+            <p className="font-display text-3xl transition duration-300 group-hover:translate-x-0.5">
               新車品牌
-            </p>
-            <p className="mt-2 max-w-sm text-sm opacity-80">
-              先選 Yamaha、Honda、CFMOTO 等品牌，再進入車款。
             </p>
             <span className="mt-6 inline-block text-sm underline-offset-4 group-hover:underline">
               選擇品牌 →
@@ -119,14 +104,8 @@ export default async function HomePage() {
             href="/cars?condition=used"
             className="group relative overflow-hidden rounded-md border border-border/80 bg-card/80 px-6 py-10 transition duration-300 hover:border-signal/40"
           >
-            <p className="text-xs tracking-[0.25em] text-muted-foreground uppercase">
-              目錄入口
-            </p>
-            <p className="mt-3 font-display text-3xl text-foreground transition duration-300 group-hover:translate-x-0.5">
+            <p className="font-display text-3xl text-foreground transition duration-300 group-hover:translate-x-0.5">
               二手車品牌
-            </p>
-            <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-              同樣先按品牌分類，再瀏覽該品牌二手車款。
             </p>
             <span className="mt-6 inline-block text-sm text-signal underline-offset-4 group-hover:underline">
               選擇品牌 →

@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "車款目錄",
-  description: "先選品牌，再瀏覽 D'S MOTO 電單車車款。",
+  description: "D'S MOTO 電單車新車與二手車目錄。",
 };
 
 type CarsPageProps = {
@@ -88,14 +88,7 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="max-w-2xl">
-          <p className="text-xs tracking-[0.24em] text-muted-foreground uppercase">
-            Step 1 · Brands
-          </p>
-          <h1 className="mt-2 font-display text-4xl sm:text-5xl">{title}</h1>
-          <p className="mt-3 text-muted-foreground">
-            請先選擇品牌，再查看該品牌車款。目前 {brandSummaries.length}{" "}
-            個品牌、{scoped.length} 款。
-          </p>
+          <h1 className="font-display text-4xl sm:text-5xl">{title}</h1>
         </div>
 
         <div className="mt-8">
@@ -165,17 +158,9 @@ export default async function CarsPage({ searchParams }: CarsPageProps) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="max-w-2xl">
-        <p className="text-xs tracking-[0.24em] text-muted-foreground uppercase">
-          Step 2 · Models
-        </p>
-        <h1 className="mt-2 font-display text-4xl sm:text-5xl">
+        <h1 className="font-display text-4xl sm:text-5xl">
           {hasBrand ? brand : title}
         </h1>
-        <p className="mt-3 text-muted-foreground">
-          {hasBrand
-            ? `${brand} 共 ${models.length} 款車型。`
-            : `搜尋結果 ${models.length} 款。`}
-        </p>
         <p className="mt-3">
           <Link
             href={`/cars${buildQuery({ condition })}`}
